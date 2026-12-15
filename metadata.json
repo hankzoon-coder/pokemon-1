@@ -1,0 +1,6 @@
+{
+  "name": "小火龍 Pokédex × 美國 TCG 交易中心",
+  "description": "關都互動寶可夢圖鑑、美國 TCGplayer 即時行情交易中心、熱門卡牌展覽與台灣活動行事曆。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

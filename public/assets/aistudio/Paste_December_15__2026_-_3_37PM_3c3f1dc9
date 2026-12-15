@@ -1,0 +1,1911 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>小火龍 | Pokédex 旗艦圖鑑 × 美國市場交易中心</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --fire-primary: #ff5722;
+      --fire-dark: #d6320c;
+      --fire-glow: #ff9f2e;
+      --fire-soft: #fff2eb;
+      --us-blue: #1d4ed8;
+      --us-navy: #0f172a;
+      --up-green: #16a34a;
+      --down-red: #dc2626;
+      --slate-950: #0f131d;
+      --slate-900: #181e2c;
+      --slate-800: #252e42;
+      --slate-600: #57637d;
+      --slate-300: #d8e0ee;
+      --slate-100: #f3f6fb;
+      --white: #ffffff;
+      --shadow-xl: 0 24px 60px rgba(15, 19, 29, 0.11);
+      --shadow-fire: 0 14px 36px rgba(255, 87, 34, 0.28);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--slate-900);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(255, 87, 34, 0.11), transparent 34%),
+        radial-gradient(circle at 90% 15%, rgba(255, 159, 46, 0.12), transparent 30%),
+        linear-gradient(180deg, #f8faff 0%, #edf2fa 100%);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 9px; }
+    ::-webkit-scrollbar-track { background: #eef2f8; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #ff7e33, #e63e11); border-radius: 999px; }
+
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 120;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 3px solid var(--fire-primary);
+      box-shadow: 0 6px 25px rgba(15, 19, 29, 0.06);
+    }
+
+    .header-inner {
+      max-width: 1260px; margin: 0 auto; padding: 0.7rem 1.25rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.9rem; flex-wrap: wrap;
+    }
+
+    .brand { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--slate-900); }
+    .pokeball-icon {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(180deg, #ef3e23 0%, #ef3e23 46%, #181e2c 46%, #181e2c 54%, #ffffff 54%, #ffffff 100%);
+      border: 2.5px solid #181e2c; position: relative; box-shadow: 0 4px 12px rgba(239, 62, 35, 0.3);
+      transition: transform 0.35s ease; flex-shrink: 0;
+    }
+    .pokeball-icon::after {
+      content: ""; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 2.5px solid #181e2c;
+    }
+    .brand:hover .pokeball-icon { transform: rotate(28deg) scale(1.06); }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+    .brand-title { font-weight: 900; font-size: 1.08rem; }
+    .brand-sub { font-family: 'Orbitron', sans-serif; font-size: 0.62rem; font-weight: 800; color: var(--fire-primary); letter-spacing: 0.1em; }
+
+    .nav-links { display: flex; align-items: center; gap: 0.25rem; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none; color: var(--slate-600); font-weight: 700; font-size: 0.84rem;
+      padding: 0.4rem 0.72rem; border-radius: 999px; transition: all 0.2s ease;
+    }
+    .nav-links a:hover, .nav-links a.active { background: var(--fire-soft); color: var(--fire-dark); }
+
+    .header-actions { display: flex; align-items: center; gap: 0.55rem; }
+
+    .cart-trigger-btn {
+      border: 1.5px solid var(--slate-300);
+      background: var(--slate-900); color: #fff;
+      font-family: inherit; font-size: 0.8rem; font-weight: 800;
+      padding: 0.42rem 0.85rem; border-radius: 999px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      transition: transform 0.2s;
+    }
+    .cart-trigger-btn:hover { transform: translateY(-1px); background: var(--fire-primary); border-color: var(--fire-primary); }
+    .cart-count {
+      background: #ff9f2e; color: #181e2c; font-family: 'Orbitron', sans-serif;
+      font-size: 0.72rem; font-weight: 900; padding: 0.05rem 0.42rem; border-radius: 999px;
+    }
+
+    .search-box {
+      display: flex; align-items: center; background: var(--slate-100);
+      border: 1.5px solid var(--slate-300); border-radius: 999px; padding: 0.26rem 0.35rem 0.26rem 0.85rem;
+    }
+    .search-box input { border: none; background: transparent; outline: none; font-size: 0.84rem; width: 135px; font-family: inherit; }
+    .search-btn {
+      border: none; background: linear-gradient(135deg, #ff7029, #e33a10); color: #fff;
+      font-weight: 700; font-size: 0.76rem; padding: 0.34rem 0.78rem; border-radius: 999px; cursor: pointer;
+    }
+
+    .container { max-width: 1260px; margin: 0 auto; padding: 1.35rem 1.25rem 4rem; }
+
+    /* Pager Bar */
+    .pokedex-pager { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0.75rem; margin-bottom: 1.3rem; }
+    .pager-btn {
+      display: inline-flex; align-items: center; gap: 0.55rem; background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid var(--slate-300); border-radius: 16px; padding: 0.55rem 0.95rem;
+      cursor: pointer; font-family: inherit; color: var(--slate-800); font-weight: 800; font-size: 0.9rem; transition: all 0.22s ease;
+    }
+    .pager-btn img { width: 30px; height: 30px; object-fit: contain; }
+    .pager-btn:hover { border-color: var(--fire-primary); color: var(--fire-dark); transform: translateY(-2px); }
+    .pager-btn.prev { justify-self: start; }
+    .pager-btn.next { justify-self: end; }
+    .pager-no { font-family: 'Orbitron', sans-serif; font-size: 0.75rem; color: var(--slate-600); }
+    .pager-center-pill {
+      background: linear-gradient(135deg, var(--slate-950), var(--slate-800)); color: #fff;
+      padding: 0.5rem 1.15rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+      display: flex; align-items: center; gap: 0.5rem; box-shadow: 0 8px 20px rgba(15, 19, 29, 0.18);
+    }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #ff6b2b; box-shadow: 0 0 12px #ff6b2b; animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(1.35); } }
+
+    /* Hero Card */
+    .hero-card { background: var(--white); border-radius: 30px; box-shadow: var(--shadow-xl); overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.95); margin-bottom: 2.1rem; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr 1.1fr; min-height: 580px; }
+
+    .visual-stage {
+      position: relative; background: radial-gradient(circle at 50% 42%, #fff8f3 0%, #ffe6d4 52%, #ffd0b2 100%);
+      padding: 1.55rem 1.45rem; display: flex; flex-direction: column; align-items: center; justify-content: space-between; overflow: hidden;
+    }
+    .visual-stage.type-theme-grass { background: radial-gradient(circle at 50% 42%, #f4fff6 0%, #daf8e1 55%, #bcedc7 100%); }
+    .visual-stage.type-theme-water { background: radial-gradient(circle at 50% 42%, #f2faff 0%, #d5eeff 55%, #b5e0ff 100%); }
+    .visual-stage.type-theme-dragon { background: radial-gradient(circle at 50% 42%, #f2f4ff 0%, #dce2ff 55%, #c1cbff 100%); }
+
+    #particleCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+    .stage-bg-number { position: absolute; top: 0.5rem; left: 1.35rem; font-family: 'Orbitron', sans-serif; font-size: clamp(3.2rem, 6vw, 5rem); font-weight: 900; color: rgba(24, 30, 44, 0.06); user-select: none; z-index: 1; }
+    .stage-top-bar { width: 100%; display: flex; justify-content: flex-end; gap: 0.45rem; z-index: 3; flex-wrap: wrap; }
+    .stage-pill-btn {
+      border: 1.5px solid rgba(24, 30, 44, 0.12); background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(8px);
+      color: var(--slate-800); font-family: inherit; font-size: 0.78rem; font-weight: 700; padding: 0.4rem 0.82rem;
+      border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; transition: all 0.2s ease;
+    }
+    .stage-pill-btn:hover { background: #fff; border-color: var(--fire-primary); color: var(--fire-dark); transform: translateY(-1px); }
+    .stage-pill-btn.active { background: linear-gradient(135deg, #ff7029, #e33a10); color: #fff; border-color: transparent; }
+
+    .style-tabs-bar {
+      display: flex; gap: 0.32rem; background: rgba(255, 255, 255, 0.78); backdrop-filter: blur(8px);
+      padding: 0.3rem; border-radius: 999px; border: 1px solid #fff; z-index: 3; flex-wrap: wrap; justify-content: center;
+    }
+    .style-tab { border: none; background: transparent; color: var(--slate-600); font-family: inherit; font-size: 0.75rem; font-weight: 800; padding: 0.34rem 0.72rem; border-radius: 999px; cursor: pointer; }
+    .style-tab.active { background: var(--slate-900); color: #fff; }
+
+    .pokemon-artwork-wrap { position: relative; width: 310px; height: 290px; display: flex; align-items: center; justify-content: center; z-index: 2; cursor: zoom-in; }
+    .radar-ring { position: absolute; width: 280px; height: 280px; border-radius: 50%; border: 2px dashed rgba(255, 87, 34, 0.3); animation: spinSlow 24s linear infinite; }
+    .radar-ring-outer { position: absolute; width: 306px; height: 306px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.65); }
+    .radar-ring-inner { position: absolute; width: 218px; height: 218px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.12) 72%); box-shadow: 0 0 60px rgba(255, 130, 46, 0.36); }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    .pokemon-img { position: relative; z-index: 3; max-width: 258px; max-height: 258px; object-fit: contain; filter: drop-shadow(0 20px 26px rgba(24, 30, 44, 0.24)); animation: floatPoke 3.6s ease-in-out infinite; transition: transform 0.3s ease; }
+    .pokemon-img.pixelated { image-rendering: pixelated; min-width: 170px; min-height: 170px; }
+    @keyframes floatPoke { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-9px); } }
+
+    .flame-meter-box { width: 100%; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border-radius: 18px; padding: 0.85rem 1.05rem; border: 1px solid #fff; z-index: 3; }
+    .flame-meter-header { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; font-weight: 800; margin-bottom: 0.45rem; }
+    .flame-status-tag { color: var(--fire-dark); background: var(--fire-soft); padding: 0.15rem 0.65rem; border-radius: 999px; font-size: 0.74rem; }
+    .flame-buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; }
+    .flame-btn { border: 1px solid var(--slate-300); background: #fff; border-radius: 10px; padding: 0.36rem 0.2rem; font-family: inherit; font-size: 0.75rem; font-weight: 700; cursor: pointer; color: var(--slate-600); }
+    .flame-btn.active { background: linear-gradient(135deg, #ff7e29, #e33a10); color: #fff; border-color: transparent; }
+    .flame-caption { margin-top: 0.45rem; font-size: 0.78rem; color: var(--slate-600); }
+
+    .info-panel { padding: 2rem 2.25rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.05rem; }
+    .poke-id-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+    .poke-number { font-family: 'Orbitron', sans-serif; font-size: 1.05rem; font-weight: 900; color: var(--fire-primary); letter-spacing: 0.08em; }
+    .poke-foreign-names { font-size: 0.82rem; color: var(--slate-600); font-weight: 600; }
+    .poke-title-row { display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap; margin-top: 0.2rem; }
+    .poke-name { font-size: clamp(2rem, 3.6vw, 2.75rem); font-weight: 900; line-height: 1.1; }
+    .type-badges { display: flex; gap: 0.45rem; align-items: center; flex-wrap: wrap; }
+    .type-badge { display: inline-flex; align-items: center; padding: 0.32rem 0.95rem; border-radius: 999px; color: #fff; font-weight: 800; font-size: 0.85rem; }
+    .type-火 { background: linear-gradient(135deg, #ff7a2f, #e83b14); }
+    .type-飛行 { background: linear-gradient(135deg, #89bff8, #4c8eda); }
+    .type-龍 { background: linear-gradient(135deg, #6e7bf2, #464ec9); }
+    .type-草 { background: linear-gradient(135deg, #5fd068, #38a148); }
+    .type-毒 { background: linear-gradient(135deg, #b56ae8, #833ab4); }
+    .type-水 { background: linear-gradient(135deg, #4db5ff, #2383d6); }
+
+    .lore-box { background: var(--slate-100); border-left: 4px solid var(--fire-primary); border-radius: 0 18px 18px 0; padding: 0.95rem 1.15rem; }
+    .lore-tabs { display: flex; gap: 0.4rem; margin-bottom: 0.45rem; flex-wrap: wrap; }
+    .lore-tab { border: none; background: rgba(255, 255, 255, 0.85); color: var(--slate-600); font-family: inherit; font-size: 0.74rem; font-weight: 700; padding: 0.2rem 0.68rem; border-radius: 999px; cursor: pointer; }
+    .lore-tab.active { background: var(--slate-900); color: #fff; }
+    .lore-text { font-size: 0.95rem; color: var(--slate-800); font-weight: 500; }
+
+    .specs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; background: #f8fafd; border: 1.5px solid #e6ecf5; border-radius: 18px; padding: 1rem 1.15rem; }
+    .spec-item { display: flex; flex-direction: column; gap: 0.1rem; }
+    .spec-item.full { grid-column: 1 / -1; border-top: 1px dashed #dce4f0; padding-top: 0.6rem; margin-top: 0.1rem; }
+    .spec-label { font-size: 0.75rem; font-weight: 700; color: var(--slate-600); }
+    .spec-value { font-size: 1.02rem; font-weight: 800; display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+    .ability-pill { display: inline-flex; align-items: center; gap: 0.35rem; background: #fff; border: 1px solid var(--slate-300); border-radius: 999px; padding: 0.2rem 0.7rem; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
+    .ability-q { width: 17px; height: 17px; border-radius: 50%; background: var(--slate-800); color: #fff; font-size: 0.68rem; display: inline-flex; align-items: center; justify-content: center; }
+    .ability-desc-box { font-size: 0.82rem; color: var(--slate-600); margin-top: 0.38rem; background: #fff; padding: 0.48rem 0.75rem; border-radius: 10px; border: 1px solid #e7edf6; }
+
+    .item-strip { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; background: linear-gradient(90deg, #fff6f0, #f8fafd); border: 1px solid #f2dfd4; border-radius: 14px; padding: 0.5rem 0.85rem; }
+    .item-chip { display: inline-flex; align-items: center; gap: 0.35rem; background: #fff; border: 1px solid #e6ecf5; border-radius: 999px; padding: 0.18rem 0.62rem 0.18rem 0.35rem; font-size: 0.77rem; font-weight: 700; }
+    .item-chip img { width: 22px; height: 22px; object-fit: contain; image-rendering: pixelated; }
+
+    /* Section Card */
+    .section-card { background: var(--white); border-radius: 26px; padding: 1.9rem 2.1rem; box-shadow: var(--shadow-xl); margin-bottom: 2.1rem; border: 1px solid rgba(255, 255, 255, 0.95); }
+    .section-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.35rem; padding-bottom: 0.85rem; border-bottom: 2px solid var(--slate-100); }
+    .section-title { font-size: 1.35rem; font-weight: 900; display: flex; align-items: center; gap: 0.65rem; }
+    .section-title::before { content: ""; width: 6px; height: 24px; border-radius: 4px; background: linear-gradient(180deg, var(--fire-primary), var(--fire-glow)); }
+
+    .filter-pills { display: flex; gap: 0.42rem; flex-wrap: wrap; }
+    .filter-pill {
+      border: 1.5px solid var(--slate-300); background: var(--slate-100); color: var(--slate-600);
+      font-family: inherit; font-size: 0.8rem; font-weight: 800; padding: 0.36rem 0.88rem; border-radius: 999px; cursor: pointer; transition: all 0.2s;
+    }
+    .filter-pill.active, .filter-pill:hover { background: linear-gradient(135deg, #ff7029, #e33a10); color: #fff; border-color: transparent; }
+
+    /* ============================================================
+       US POKEMON TRADING HUB (TCGplayer / PriceCharting USD)
+       ============================================================ */
+    .us-market-banner {
+      background: linear-gradient(135deg, #0b1633 0%, #172554 55%, #7c2d12 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 1.25rem 1.45rem;
+      margin-bottom: 1.35rem;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 1.2rem;
+      align-items: center;
+    }
+
+    .us-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+
+    .us-kpi-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 0.65rem 0.8rem;
+    }
+
+    .us-kpi-label { font-size: 0.72rem; color: #cbd5e1; font-weight: 700; }
+    .us-kpi-val { font-family: 'Orbitron', sans-serif; font-size: 1.02rem; font-weight: 800; color: #fbbf24; margin-top: 0.1rem; }
+
+    .market-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+      background: #f8fafd;
+      border: 1.5px solid #e4ebf5;
+      border-radius: 16px;
+      padding: 0.75rem 1rem;
+    }
+
+    .currency-toggle {
+      display: inline-flex;
+      background: #e2e8f0;
+      padding: 0.22rem;
+      border-radius: 999px;
+      gap: 0.2rem;
+    }
+
+    .curr-btn {
+      border: none; background: transparent; color: var(--slate-600);
+      font-family: inherit; font-size: 0.76rem; font-weight: 800;
+      padding: 0.28rem 0.75rem; border-radius: 999px; cursor: pointer;
+    }
+    .curr-btn.active { background: var(--slate-900); color: #fff; }
+
+    .sort-select {
+      border: 1.5px solid var(--slate-300); border-radius: 999px;
+      padding: 0.34rem 0.85rem; font-family: inherit; font-size: 0.8rem; font-weight: 700; background: #fff;
+    }
+
+    .trade-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .trade-card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 22px;
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+      transition: all 0.24s ease;
+      position: relative;
+    }
+
+    .trade-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--us-blue);
+      box-shadow: 0 16px 32px rgba(29, 78, 216, 0.1);
+    }
+
+    .trade-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .us-source-tag {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.66rem;
+      font-weight: 800;
+      background: #eff6ff;
+      color: var(--us-blue);
+      border: 1px solid #bfdbfe;
+      padding: 0.16rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .trend-badge {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 0.16rem 0.55rem;
+      border-radius: 999px;
+    }
+    .trend-up { background: #dcfce7; color: var(--up-green); }
+    .trend-down { background: #fee2e2; color: var(--down-red); }
+
+    .trade-visual-row {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .trade-thumb-box {
+      width: 96px; height: 112px; flex-shrink: 0;
+      border-radius: 14px;
+      background: radial-gradient(circle, #fff3e8 0%, #eff4ff 100%);
+      border: 1.5px solid #e2e8f0;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+    }
+
+    .trade-thumb-box img { max-width: 84px; max-height: 98px; object-fit: contain; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.16)); }
+
+    .trade-card-title { font-size: 1rem; font-weight: 900; line-height: 1.25; }
+    .trade-card-set { font-size: 0.76rem; color: var(--slate-600); margin-top: 0.18rem; }
+    .trade-cond-row { display: flex; gap: 0.35rem; margin-top: 0.4rem; flex-wrap: wrap; }
+    .cond-pill { font-size: 0.7rem; font-weight: 800; background: var(--slate-100); color: var(--slate-800); padding: 0.12rem 0.5rem; border-radius: 6px; }
+
+    .trade-price-panel {
+      background: #f8fafc;
+      border-radius: 14px;
+      padding: 0.7rem 0.85rem;
+      border: 1px solid #e2e8f0;
+    }
+
+    .price-main-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.4rem;
+    }
+
+    .usd-big {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.22rem;
+      font-weight: 900;
+      color: var(--slate-950);
+    }
+
+    .ntd-sub { font-size: 0.8rem; font-weight: 800; color: var(--fire-dark); }
+    .psa-line {
+      margin-top: 0.35rem;
+      padding-top: 0.35rem;
+      border-top: 1px dashed #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: var(--slate-600);
+      font-weight: 700;
+    }
+
+    .trade-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+
+    .btn-buy {
+      border: none;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff; font-family: inherit; font-size: 0.8rem; font-weight: 800;
+      padding: 0.55rem 0.5rem; border-radius: 12px; cursor: pointer; transition: opacity 0.2s;
+    }
+    .btn-buy:hover { opacity: 0.92; }
+
+    .btn-swap {
+      border: 1.5px solid var(--fire-primary);
+      background: #fff; color: var(--fire-dark);
+      font-family: inherit; font-size: 0.8rem; font-weight: 800;
+      padding: 0.52rem 0.5rem; border-radius: 12px; cursor: pointer; transition: all 0.2s;
+    }
+    .btn-swap:hover { background: var(--fire-soft); }
+
+    /* Post Listing Form */
+    .post-listing-box {
+      margin-top: 1.6rem;
+      background: linear-gradient(135deg, #f8fafd, #fff5ef);
+      border: 1.5px dashed #f59e0b;
+      border-radius: 20px;
+      padding: 1.25rem 1.35rem;
+    }
+
+    .post-form-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr auto;
+      gap: 0.65rem;
+      margin-top: 0.75rem;
+      align-items: center;
+    }
+
+    .post-input {
+      border: 1.5px solid var(--slate-300);
+      background: #fff;
+      border-radius: 12px;
+      padding: 0.55rem 0.8rem;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      width: 100%;
+    }
+
+    /* Hot TCG Cards */
+    .tcg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 1.3rem; }
+    .tcg-item { display: flex; flex-direction: column; gap: 0.75rem; perspective: 900px; }
+    .tcg-foil-card {
+      position: relative; border-radius: 18px; padding: 0.85rem; color: #fff; min-height: 305px;
+      display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; cursor: pointer;
+      box-shadow: 0 16px 34px rgba(15, 19, 29, 0.22); transition: transform 0.28s ease; border: 4px solid rgba(255, 224, 130, 0.75);
+    }
+    .tcg-foil-card:hover { transform: translateY(-6px) rotateX(4deg) rotateY(-4deg); }
+    .tcg-theme-fire { background: linear-gradient(145deg, #4b1208 0%, #a8280d 45%, #ff6b22 100%); }
+    .tcg-theme-steel { background: linear-gradient(145deg, #162238 0%, #2f4b78 48%, #7096cc 100%); border-color: #cbd5e1; }
+    .tcg-theme-rgb { background: linear-gradient(135deg, #e52d27 0%, #2ecc71 50%, #2980b9 100%); border-color: #fde68a; }
+    .tcg-theme-electric { background: linear-gradient(145deg, #1b2238 0%, #4d4513 48%, #f5b915 100%); border-color: #fef08a; }
+    .tcg-theme-psychic { background: linear-gradient(145deg, #1b1138 0%, #58288a 52%, #b04cff 100%); border-color: #e9d5ff; }
+    .tcg-top-bar { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; font-weight: 900; }
+    .tcg-rarity-badge { font-family: 'Orbitron', sans-serif; font-size: 0.68rem; background: rgba(15, 19, 29, 0.72); border: 1px solid rgba(255, 255, 255, 0.45); padding: 0.16rem 0.55rem; border-radius: 999px; }
+    .tcg-art-box { height: 150px; margin: 0.45rem 0; border-radius: 12px; background: radial-gradient(circle, rgba(255, 255, 255, 0.24) 0%, rgba(0, 0, 0, 0.25) 100%); border: 1.5px solid rgba(255, 255, 255, 0.35); display: flex; align-items: center; justify-content: center; }
+    .tcg-art-box img { max-height: 138px; max-width: 90%; object-fit: contain; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45)); }
+    .tcg-card-footer { background: rgba(15, 19, 29, 0.55); backdrop-filter: blur(6px); border-radius: 10px; padding: 0.5rem 0.65rem; }
+    .tcg-card-name { font-weight: 900; font-size: 0.96rem; }
+    .tcg-card-set { font-size: 0.72rem; color: rgba(255, 255, 255, 0.82); }
+    .tcg-card-move { font-size: 0.74rem; color: #ffe08a; font-weight: 700; margin-top: 0.2rem; }
+    .tcg-meta-info { background: #f8fafd; border: 1.5px solid #e5ecf6; border-radius: 14px; padding: 0.75rem 0.9rem; font-size: 0.82rem; }
+    .tcg-price-row { display: flex; justify-content: space-between; font-weight: 800; margin-bottom: 0.25rem; color: var(--fire-dark); }
+
+    /* Events */
+    .tw-clock-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+      background: linear-gradient(135deg, #161d2f 0%, #2b1d28 60%, #441e14 100%); color: #fff; border-radius: 18px; padding: 1rem 1.35rem; margin-bottom: 1.35rem;
+    }
+    .tw-clock-time { font-family: 'Orbitron', sans-serif; font-size: 1.12rem; font-weight: 800; color: #ffae42; }
+    .events-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.15rem; }
+    .event-card { background: #f9fbff; border: 1.5px solid #e3eaf5; border-radius: 20px; padding: 1.15rem 1.2rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.72rem; transition: all 0.22s ease; }
+    .event-card:hover { transform: translateY(-4px); background: #fff; border-color: var(--fire-primary); }
+    .event-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
+    .event-badges { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .ev-tag { font-size: 0.72rem; font-weight: 800; padding: 0.2rem 0.65rem; border-radius: 999px; }
+    .ev-online { background: #e3f2fd; color: #1565c0; }
+    .ev-offline { background: #fff0e6; color: #d84315; }
+    .ev-live { background: #dcfce7; color: #15803d; }
+    .ev-soon { background: #fef3c7; color: #b45309; }
+    .event-thumb { width: 54px; height: 54px; object-fit: contain; flex-shrink: 0; }
+    .event-title { font-size: 1.03rem; font-weight: 900; line-height: 1.35; }
+    .event-time-box { display: inline-flex; align-items: center; gap: 0.4rem; background: #eef3fb; color: var(--slate-800); font-size: 0.78rem; font-weight: 800; padding: 0.35rem 0.7rem; border-radius: 10px; width: fit-content; }
+    .event-desc { font-size: 0.84rem; color: var(--slate-600); line-height: 1.55; }
+    .event-loc { font-size: 0.77rem; font-weight: 700; color: var(--slate-800); border-top: 1px dashed #dce4f0; padding-top: 0.55rem; }
+
+    /* Gallery, Stats, Evolution, Quiz, Mini-Dex */
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 1rem; }
+    .gallery-card { background: linear-gradient(180deg, #f8fafd 0%, #ffffff 100%); border: 1.5px solid #e4ebf5; border-radius: 20px; padding: 1rem 0.85rem; text-align: center; cursor: zoom-in; transition: all 0.25s ease; }
+    .gallery-card:hover { transform: translateY(-5px); border-color: var(--fire-primary); }
+    .gallery-img-stage { width: 120px; height: 112px; display: flex; align-items: center; justify-content: center; margin: 0 auto 0.6rem; background: radial-gradient(circle, #fff4ec 0%, transparent 72%); border-radius: 16px; }
+    .gallery-img-stage img { max-width: 105px; max-height: 105px; object-fit: contain; }
+    .gallery-img-stage img.pixel { image-rendering: pixelated; width: 82px; height: 82px; }
+    .gallery-era { font-family: 'Orbitron', sans-serif; font-size: 0.68rem; font-weight: 800; color: var(--fire-dark); background: var(--fire-soft); padding: 0.15rem 0.55rem; border-radius: 999px; display: inline-block; margin-bottom: 0.3rem; }
+    .gallery-name { font-weight: 800; font-size: 0.92rem; }
+    .gallery-sub { font-size: 0.74rem; color: var(--slate-600); }
+
+    .stats-layout { display: grid; grid-template-columns: 1.35fr 1fr; gap: 2rem; align-items: center; }
+    .stat-row { display: grid; grid-template-columns: 64px 44px 1fr; align-items: center; gap: 0.75rem; margin-bottom: 0.85rem; }
+    .stat-name { font-weight: 800; font-size: 0.9rem; }
+    .stat-val { font-family: 'Orbitron', sans-serif; font-weight: 800; font-size: 0.92rem; color: var(--fire-dark); text-align: right; }
+    .stat-segments { display: grid; grid-template-columns: repeat(15, 1fr); gap: 4px; height: 16px; }
+    .stat-seg { background: #e7edf6; border-radius: 3px; }
+    .stat-seg.filled { background: linear-gradient(180deg, #ff8f3f, #ff4d1a); }
+    .bst-summary { margin-top: 1rem; display: flex; align-items: center; justify-content: space-between; background: var(--fire-soft); padding: 0.75rem 1rem; border-radius: 12px; font-weight: 800; color: var(--fire-dark); }
+    .radar-wrap { display: flex; flex-direction: column; align-items: center; background: var(--slate-100); border-radius: 20px; padding: 1.2rem; }
+
+    .evo-chain { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 0.85rem; }
+    .evo-card { background: #f8fafd; border: 2px solid #e5ecf6; border-radius: 22px; padding: 1.25rem 1rem; text-align: center; cursor: pointer; transition: all 0.25s ease; }
+    .evo-card:hover { transform: translateY(-5px); border-color: var(--fire-glow); }
+    .evo-card.current { background: linear-gradient(180deg, #fff5ee 0%, #ffffff 100%); border-color: var(--fire-primary); box-shadow: var(--shadow-fire); }
+    .evo-dual-img { display: flex; align-items: center; justify-content: center; gap: 0.4rem; margin-bottom: 0.45rem; }
+    .evo-card img.main-art { width: 108px; height: 108px; object-fit: contain; }
+    .evo-card img.mini-gif { width: 48px; height: 48px; object-fit: contain; }
+    .evo-arrow { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; color: var(--slate-600); font-size: 0.76rem; font-weight: 800; }
+    .evo-arrow span.arrow-icon { font-size: 1.45rem; color: var(--fire-primary); }
+    .forms-subgrid { margin-top: 1.5rem; padding-top: 1.2rem; border-top: 2px dashed #e2e8f0; }
+    .forms-title { font-size: 0.96rem; font-weight: 800; color: var(--slate-600); margin-bottom: 0.9rem; }
+    .forms-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+
+    .mini-type-chip { font-size: 0.8rem; font-weight: 700; padding: 0.28rem 0.75rem; border-radius: 999px; color: #fff; }
+    .mini-dex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem; }
+    .mini-dex-item { background: #f8fafd; border: 1.5px solid #e4ebf5; border-radius: 20px; padding: 1rem 0.85rem; text-align: center; cursor: pointer; transition: all 0.22s ease; }
+    .mini-dex-item:hover { transform: translateY(-4px); border-color: var(--fire-primary); background: #fff; }
+    .mini-dex-item.active { border-color: var(--fire-primary); background: var(--fire-soft); }
+    .mini-dex-item img { width: 88px; height: 88px; object-fit: contain; }
+    .mini-dex-no { font-family: 'Orbitron', sans-serif; font-size: 0.74rem; color: var(--slate-600); font-weight: 800; }
+    .mini-dex-name { font-weight: 800; font-size: 1rem; margin: 0.15rem 0 0.35rem; }
+
+    /* Modals (Lightbox, Chart/Detail Modal, Trade Cart Drawer) */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 999; background: rgba(12, 16, 26, 0.82);
+      backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 1.25rem;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { background: #fff; border-radius: 26px; max-width: 600px; width: 100%; padding: 1.7rem; position: relative; max-height: 90vh; overflow-y: auto; }
+    .modal-close { position: absolute; top: 1rem; right: 1rem; width: 34px; height: 34px; border-radius: 50%; border: none; background: var(--slate-100); font-size: 1.2rem; font-weight: 800; cursor: pointer; }
+    .lightbox-stage { height: 260px; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle, #fff3ea 0%, #f5f7fc 75%); border-radius: 20px; margin-bottom: 1rem; }
+    .lightbox-stage img { max-width: 230px; max-height: 230px; object-fit: contain; }
+    .lightbox-stage img.pixel { image-rendering: pixelated; width: 160px; height: 160px; }
+
+    .cart-list { display: flex; flex-direction: column; gap: 0.65rem; margin: 1rem 0; }
+    .cart-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+      background: #f8fafd; border: 1px solid #e2e8f0; border-radius: 14px; padding: 0.65rem 0.85rem;
+    }
+    .cart-row img { width: 42px; height: 42px; object-fit: contain; }
+
+    .site-footer { background: var(--slate-950); color: #a6b0c3; padding: 2.3rem 1.25rem; text-align: center; font-size: 0.84rem; line-height: 1.75; }
+    .site-footer a { color: var(--fire-glow); text-decoration: none; }
+
+    .toast {
+      position: fixed; bottom: 1.5rem; right: 1.5rem; background: var(--slate-950); color: #fff;
+      padding: 0.78rem 1.25rem; border-radius: 14px; font-size: 0.88rem; font-weight: 700;
+      border-left: 4px solid var(--fire-primary); opacity: 0; transform: translateY(14px); pointer-events: none; transition: all 0.28s ease; z-index: 1100;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 980px) {
+      .hero-grid, .stats-layout, .us-market-banner { grid-template-columns: 1fr; }
+      .evo-chain { grid-template-columns: 1fr; }
+      .evo-arrow { transform: rotate(90deg); margin: 0.2rem 0; }
+      .forms-row, .post-form-grid { grid-template-columns: 1fr; }
+      .events-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .pokedex-pager { grid-template-columns: 1fr 1fr; }
+      .pager-center-pill { grid-column: 1 / -1; order: -1; justify-self: center; }
+      .info-panel { padding: 1.45rem 1.2rem; }
+      .flame-buttons { grid-template-columns: repeat(2, 1fr); }
+      .us-kpi-row { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand" onclick="loadPokemonByKey('0004')">
+        <div class="pokeball-icon" aria-hidden="true"></div>
+        <div class="brand-text">
+          <span class="brand-title">寶可夢圖鑑 Pokédex</span>
+          <span class="brand-sub">CHARMANDER • 美國交易中心 × 台灣活動</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#pokedex-main" class="active">小火龍圖鑑</a>
+        <a href="#us-trade-section">🇺🇸 美國交易市場</a>
+        <a href="#hot-tcg-section">熱門卡牌</a>
+        <a href="#tw-events-section">台灣活動(UTC+8)</a>
+        <a href="#gallery-section">歷代寫真</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="cart-trigger-btn" onclick="openCartModal()">
+          🛒 交易清單 <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <form class="search-box" onsubmit="handleSearch(event)">
+          <input type="text" id="searchInput" placeholder="搜尋編號/名稱" aria-label="搜尋寶可夢" />
+          <button type="submit" class="search-btn">搜尋</button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <!-- Prev / Next Navigation -->
+    <div class="pokedex-pager">
+      <button class="pager-btn prev" onclick="navigateNeighbor(-1)">
+        <span>←</span>
+        <img id="prevThumb" src="" alt="" />
+        <span class="pager-no" id="prevNo">No.0003</span>
+        <span id="prevName">妙蛙花</span>
+      </button>
+
+      <div class="pager-center-pill">
+        <span class="live-dot"></span>
+        <span>關都圖鑑 • 美國 TCG 行情 × 台灣時間情報</span>
+      </div>
+
+      <button class="pager-btn next" onclick="navigateNeighbor(1)">
+        <span id="nextName">火恐龍</span>
+        <span class="pager-no" id="nextNo">No.0005</span>
+        <img id="nextThumb" src="" alt="" />
+        <span>→</span>
+      </button>
+    </div>
+
+    <!-- Hero Pokédex Card -->
+    <section class="hero-card" id="pokedex-main">
+      <div class="hero-grid">
+        <div class="visual-stage" id="visualStage">
+          <canvas id="particleCanvas"></canvas>
+          <div class="stage-bg-number" id="bgNumber">No.0004</div>
+
+          <div class="stage-top-bar">
+            <button class="stage-pill-btn" onclick="playPokemonCry()">🔊 播放叫聲</button>
+            <button class="stage-pill-btn" id="backViewBtn" onclick="toggleBackView()" style="display:none;">🔄 轉向背面</button>
+            <button class="stage-pill-btn" id="shinyBtn" onclick="toggleShiny()">✨ 異色型態</button>
+          </div>
+
+          <div class="style-tabs-bar" id="styleTabsBar">
+            <button class="style-tab active" onclick="setArtStyle('official', this)">官方立繪</button>
+            <button class="style-tab" onclick="setArtStyle('home', this)">HOME 3D</button>
+            <button class="style-tab" id="dreamTabBtn" onclick="setArtStyle('dream', this)">夢境插畫</button>
+            <button class="style-tab" onclick="setArtStyle('showdown', this)">3D 戰鬥動畫</button>
+            <button class="style-tab" id="gen5TabBtn" onclick="setArtStyle('gen5', this)">黑白動態像素</button>
+          </div>
+
+          <div class="pokemon-artwork-wrap" onclick="openCurrentHeroLightbox()" title="點擊放大檢視圖片">
+            <div class="radar-ring-outer"></div>
+            <div class="radar-ring"></div>
+            <div class="radar-ring-inner"></div>
+            <img id="pokemonImg" class="pokemon-img" src="" alt="小火龍" />
+          </div>
+
+          <div class="flame-meter-box" id="flameMeterBox">
+            <div class="flame-meter-header">
+              <span>🔥 小火龍尾巴火焰生命力模擬</span>
+              <span class="flame-status-tag" id="flameStatusTag">元氣滿滿</span>
+            </div>
+            <div class="flame-buttons">
+              <button class="flame-btn active" onclick="setFlameMood('normal', this)">日常健康</button>
+              <button class="flame-btn" onclick="setFlameMood('battle', this)">激昂戰鬥</button>
+              <button class="flame-btn" onclick="setFlameMood('weak', this)">沒有活力</button>
+              <button class="flame-btn" onclick="setFlameMood('rain', this)">下雨時刻</button>
+            </div>
+            <p class="flame-caption" id="flameCaption">尾巴上的火焰穩定燃燒著，代表小火龍現在身體健康、活力充沛！</p>
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div>
+            <div class="poke-id-row">
+              <span class="poke-number" id="pokeNo">No.0004</span>
+              <span class="poke-foreign-names" id="pokeForeign">日文：ヒトカゲ / 英文：Charmander</span>
+            </div>
+            <div class="poke-title-row">
+              <h1 class="poke-name" id="pokeName">小火龍</h1>
+              <div class="type-badges" id="typeBadges"></div>
+            </div>
+          </div>
+
+          <div class="lore-box">
+            <div class="lore-tabs" id="loreTabs"></div>
+            <p class="lore-text" id="loreText"></p>
+          </div>
+
+          <div class="specs-grid">
+            <div class="spec-item"><span class="spec-label">身高</span><span class="spec-value" id="pokeHeight">0.6m</span></div>
+            <div class="spec-item"><span class="spec-label">體重</span><span class="spec-value" id="pokeWeight">8.5kg</span></div>
+            <div class="spec-item"><span class="spec-label">性別</span><span class="spec-value" id="pokeGender">♂ / ♀</span></div>
+            <div class="spec-item"><span class="spec-label">分類</span><span class="spec-value" id="pokeCategory">蜥蜴寶可夢</span></div>
+            <div class="spec-item full">
+              <span class="spec-label">特性（點擊切換詳細說明）</span>
+              <div class="spec-value" id="abilityPills"></div>
+              <div class="ability-desc-box" id="abilityDescBox"></div>
+            </div>
+          </div>
+
+          <div class="item-strip">
+            <span style="font-size:0.78rem; font-weight:800; color:var(--slate-600);">相關道具圖示：</span>
+            <span class="item-chip"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png" alt="精靈球" onerror="this.style.display='none'" />精靈球</span>
+            <span class="item-chip"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/charcoal.png" alt="木炭" onerror="this.style.display='none'" />木炭</span>
+            <span class="item-chip"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/charizardite-x.png" alt="進化石X" onerror="this.style.display='none'" />噴火龍進化石 X</span>
+            <span class="item-chip"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/charizardite-y.png" alt="進化石Y" onerror="this.style.display='none'" />噴火龍進化石 Y</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         NEW: US POKEMON CARD TRADING HUB (TCGPLAYER / PRICECHARTING)
+         ============================================================ -->
+    <section class="section-card" id="us-trade-section">
+      <div class="section-header">
+        <h2 class="section-title">🇺🇸 寶可夢卡牌交易中心（以美國 TCGplayer / PriceCharting 數據為主）</h2>
+        <button class="stage-pill-btn" onclick="openCartModal()">🛒 查看我的交易車 (<span id="cartCountInline">0</span>)</button>
+      </div>
+
+      <div class="us-market-banner">
+        <div>
+          <div style="font-family:'Orbitron',sans-serif; font-size:0.72rem; color:#93c5fd; font-weight:800; letter-spacing:0.08em;">
+            US MARKET BENCHMARK • TCGPLAYER &amp; PRICECHARTING (2026/11/30 - 12/01)
+          </div>
+          <h3 style="font-size:1.25rem; font-weight:900; margin:0.2rem 0;">美國英語原版市場實盤報價 ＆ 玩家交換平台</h3>
+          <p style="font-size:0.84rem; color:#cbd5e1;">
+            以美國 Near Mint (NM) 成交市價、TCGplayer 掛單數量與 PSA 10 鑑定成交價為基準（匯率參考台灣央行 2026/12/01：<strong>1 USD = 32.94 TWD</strong>）。點擊卡圖可查看美國 6 個月價格走勢圖！
+          </p>
+        </div>
+
+        <div class="us-kpi-row">
+          <div class="us-kpi-box">
+            <div class="us-kpi-label">小火龍 151 IR 市價</div>
+            <div class="us-kpi-val">$78.06</div>
+          </div>
+          <div class="us-kpi-box">
+            <div class="us-kpi-label">噴火龍 151 SIR</div>
+            <div class="us-kpi-val">$279.79</div>
+          </div>
+          <div class="us-kpi-box">
+            <div class="us-kpi-label">超級噴火龍X SIR</div>
+            <div class="us-kpi-val">$514.65</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="market-toolbar">
+        <div class="filter-pills">
+          <button class="filter-pill active" onclick="filterTrade('all', this)">全部美國掛單</button>
+          <button class="filter-pill" onclick="filterTrade('charmander-line', this)">🔥 小火龍／噴火龍線</button>
+          <button class="filter-pill" onclick="filterTrade('chase-2026', this)">💎 2026 美國天價卡</button>
+          <button class="filter-pill" onclick="filterTrade('user-post', this)">🤝 玩家自訂交換</button>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
+          <div class="currency-toggle" title="切換顯示幣別">
+            <button class="curr-btn active" onclick="setCurrencyMode('both', this)">USD + 台幣</button>
+            <button class="curr-btn" onclick="setCurrencyMode('usd', this)">僅 USD</button>
+            <button class="curr-btn" onclick="setCurrencyMode('twd', this)">僅台幣</button>
+          </div>
+
+          <select class="sort-select" id="tradeSort" onchange="renderTradeGrid()">
+            <option value="hot">排序：美國熱度優先</option>
+            <option value="desc">美元價格：高 → 低</option>
+            <option value="asc">美元價格：低 → 高</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="trade-grid" id="tradeGrid"></div>
+
+      <!-- Post Your Own Card Listing -->
+      <div class="post-listing-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <strong style="font-size:0.98rem;">📢 我要刊登美國市價掛單／發起以卡換卡</strong>
+          <span style="font-size:0.78rem; color:var(--slate-600); font-weight:700;">輸入美元報價將自動依 32.94 換算台幣參考價並上架至市集</span>
+        </div>
+        <form class="post-form-grid" onsubmit="postNewListing(event)">
+          <input type="text" id="postCardName" class="post-input" placeholder="卡牌名稱 (如：Charmander 168/165)" required />
+          <input type="text" id="postCardSet" class="post-input" placeholder="系列 (如：SV 151 EN)" required />
+          <select id="postCardCond" class="post-input">
+            <option value="NM (Near Mint)">品相：NM (Near Mint)</option>
+            <option value="PSA 10 Gem Mint">品相：PSA 10 鑑定卡</option>
+            <option value="LP (Lightly Played)">品相：LP (微瑕)</option>
+          </select>
+          <input type="number" step="0.01" min="1" id="postCardUsd" class="post-input" placeholder="美國報價 (USD $)" required />
+          <button type="submit" class="btn-buy" style="padding:0.58rem 1.2rem; white-space:nowrap;">+ 立即上架</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Hottest TCG Cards Showcase -->
+    <section class="section-card" id="hot-tcg-section">
+      <div class="section-header">
+        <h2 class="section-title">現在最火的寶可夢卡牌（2026年12月 繁中版／30週年熱搜）</h2>
+        <div class="filter-pills">
+          <button class="filter-pill active" onclick="filterTCG('all', this)">全部熱門卡</button>
+          <button class="filter-pill" onclick="filterTCG('m7', this)">⚡ 12/4 新彈波導探求者</button>
+          <button class="filter-pill" onclick="filterTCG('30th', this)">✨ 30週年追卡</button>
+          <button class="filter-pill" onclick="filterTCG('charizard', this)">🔥 噴火龍家族</button>
+          <button class="filter-pill" onclick="filterTCG('pocket', this)">📱 TCG Pocket</button>
+        </div>
+      </div>
+      <div class="tcg-grid" id="tcgGrid"></div>
+    </section>
+
+    <!-- Taiwan Time Events (Online & Offline) -->
+    <section class="section-card" id="tw-events-section">
+      <div class="section-header">
+        <h2 class="section-title">寶可夢線上＆線下活動行事曆（台灣時間 UTC+8）</h2>
+        <div class="filter-pills">
+          <button class="filter-pill active" onclick="filterEvents('all', this)">全部活動</button>
+          <button class="filter-pill" onclick="filterEvents('online', this)">🌐 線上遊戲活動</button>
+          <button class="filter-pill" onclick="filterEvents('offline', this)">📍 台灣線下實體活動</button>
+          <button class="filter-pill" onclick="filterEvents('live', this)">🔴 目前進行中／本週</button>
+        </div>
+      </div>
+
+      <div class="tw-clock-banner">
+        <div>
+          <div style="font-size:0.78rem; color:#ffd0b0; font-weight:700;">TAIWAN STANDARD TIME (UTC+8)</div>
+          <div style="font-size:0.95rem; font-weight:800;">所有活動日期與時段皆已換算為台灣本地時間</div>
+        </div>
+        <div class="tw-clock-time" id="twClock">載入台灣時間中...</div>
+      </div>
+
+      <div class="events-grid" id="eventsGrid"></div>
+    </section>
+
+    <!-- Multi-Era Visual Museum Gallery -->
+    <section class="section-card" id="gallery-section">
+      <div class="section-header">
+        <h2 class="section-title" id="galleryTitle">小火龍跨世代圖像典藏館（1996 → 現代）</h2>
+        <span style="font-size: 0.84rem; color: var(--slate-600); font-weight: 700;">點擊任一張圖片可開啟高清燈箱放大欣賞</span>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <!-- Base Stats Section -->
+    <section class="section-card" id="stats-section">
+      <div class="section-header">
+        <h2 class="section-title">能力值（種族值分佈）</h2>
+        <span style="font-size: 0.85rem; color: var(--slate-600); font-weight: 700;">官方圖鑑 15 階能量條 × 六維雷達圖</span>
+      </div>
+      <div class="stats-layout">
+        <div>
+          <div id="statBarsContainer"></div>
+          <div class="bst-summary">
+            <span>種族值總和 (Total)</span>
+            <span id="bstValue" style="font-family: 'Orbitron', sans-serif; font-size: 1.15rem;">309</span>
+          </div>
+        </div>
+        <div class="radar-wrap">
+          <svg id="radarSvg" viewBox="0 0 280 260" width="265" height="245" aria-label="六維能力雷達圖"></svg>
+          <span style="font-size: 0.78rem; color: var(--slate-600); font-weight: 700; margin-top: 0.25rem;">六項能力平衡雷達圖</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Evolution & Forms -->
+    <section class="section-card" id="evolution-section">
+      <div class="section-header">
+        <h2 class="section-title">進化路線與特別樣子</h2>
+        <span style="font-size: 0.85rem; color: var(--slate-600); font-weight: 700;">立繪 × 動態 3D 雙圖同框展示</span>
+      </div>
+      <div class="evo-chain" id="evoChain"></div>
+      <div class="forms-subgrid">
+        <div class="forms-title">噴火龍的特別樣子（超級進化／超極巨化）</div>
+        <div class="forms-row" id="formsRow"></div>
+      </div>
+    </section>
+
+    <!-- Mini Kanto Starter Pokédex Grid -->
+    <section class="section-card">
+      <div class="section-header">
+        <h2 class="section-title">關都最初的夥伴圖鑑（No.0001 - No.0009）</h2>
+        <button class="stage-pill-btn" onclick="loadPokemonByKey('0004')">🔥 回到主角小火龍</button>
+      </div>
+      <div class="mini-dex-grid" id="miniDexGrid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      <strong>小火龍旗艦圖鑑 × 美國 TCG 市場交易中心</strong> — 圖鑑參考自
+      <a href="https://tw.portal-pokemon.com/play/pokedex/" target="_blank" rel="noopener noreferrer">台灣寶可夢官方網站 Pokédex</a>
+    </p>
+    <p>美國市場美元報價參考自 TCGplayer &amp; PriceCharting 2026年11月底～12月1日公開成交數據（1 USD = 32.94 TWD），僅供行情參考與模擬交易體驗。</p>
+  </footer>
+
+  <!-- Lightbox / US Price Trend Modal -->
+  <div class="modal-backdrop" id="detailModal" onclick="closeModal('detailModal', event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal('detailModal')">×</button>
+      <div class="lightbox-stage"><img id="modalImg" src="" alt="" /></div>
+      <div class="gallery-era" id="modalEra">US MARKET</div>
+      <h3 id="modalTitle" style="font-size:1.25rem; font-weight:900; margin:0.25rem 0;"></h3>
+      <p id="modalDesc" style="font-size:0.86rem; color:var(--slate-600); margin-bottom:0.85rem;"></p>
+      <div id="modalTrendBox" style="display:none; background:#f8fafd; border:1px solid #e2e8f0; border-radius:16px; padding:0.9rem;">
+        <div style="display:flex; justify-content:space-between; font-size:0.8rem; font-weight:800; margin-bottom:0.4rem;">
+          <span>🇺🇸 美國 6 個月價格走勢 (USD)</span>
+          <span id="modalTrendRange" style="color:var(--us-blue);"></span>
+        </div>
+        <svg id="trendSvg" viewBox="0 0 460 115" width="100%" height="115"></svg>
+        <div id="modalPsaCompare" style="display:flex; justify-content:space-between; font-size:0.78rem; font-weight:700; color:var(--slate-600); margin-top:0.45rem;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trade Cart Modal -->
+  <div class="modal-backdrop" id="cartModal" onclick="closeModal('cartModal', event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal('cartModal')">×</button>
+      <h3 style="font-size:1.25rem; font-weight:900;">🛒 我的美國市集交易／交換清單</h3>
+      <p style="font-size:0.82rem; color:var(--slate-600);">依美國 TCGplayer 市場報價計算總額（1 USD = 32.94 TWD）</p>
+      <div class="cart-list" id="cartList"></div>
+      <div style="background:var(--fire-soft); border-radius:14px; padding:0.85rem 1rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+        <div>
+          <div style="font-size:0.78rem; font-weight:700; color:var(--slate-600);">預估總交易額</div>
+          <div id="cartTotalUsd" style="font-family:'Orbitron',sans-serif; font-size:1.25rem; font-weight:900; color:var(--slate-950);">$0.00 USD</div>
+          <div id="cartTotalNtd" style="font-size:0.82rem; font-weight:800; color:var(--fire-dark);">約 NT$ 0</div>
+        </div>
+        <button class="btn-buy" style="padding:0.65rem 1.25rem;" onclick="checkoutTrade()">送出美國市集交易提案</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const BASE = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon";
+    const USD_TO_TWD = 32.94; // 台灣央行 2026/12/01 收盤匯率參考
+
+    /* ============================================================
+       US POKEMON MARKETPLACE LISTINGS (TCGplayer / PriceCharting)
+       ============================================================ */
+    let US_TRADE_LISTINGS = [
+      {
+        id: "us-1",
+        cat: ["charmander-line"],
+        source: "TCGplayer US • 252 筆掛單",
+        name: "Charmander #168/165 (Illustration Rare)",
+        set: "SV: Scarlet & Violet 151 (英語原版)",
+        condition: "NM (Near Mint)",
+        usd: 78.06,
+        psa10Usd: 82.00, // 日版參考82 / 英版高價
+        psaLabel: "日版 PSA 10: $82.00 ｜ 英版 NM 最低: $42.99",
+        trend: "+6.4%",
+        trendUp: true,
+        history: [56, 61, 65, 70, 74, 78.06],
+        img: `${BASE}/other/official-artwork/4.png`
+      },
+      {
+        id: "us-2",
+        cat: ["charmander-line"],
+        source: "TCGplayer US • Center Exclusive",
+        name: "Charmander #044 (Pokémon Center Stamp Promo)",
+        set: "SVP: Obsidian Flames ETB 美國限定中心標",
+        condition: "NM (Near Mint)",
+        usd: 196.43,
+        psa10Usd: 5700,
+        psaLabel: "無中心標一般版: $64.99 ｜ 中心標 PSA 10: $5,700+",
+        trend: "+11.2%",
+        trendUp: true,
+        history: [148, 155, 168, 175, 189, 196.43],
+        img: `${BASE}/other/home/4.png`
+      },
+      {
+        id: "us-3",
+        cat: ["charmander-line"],
+        source: "TCGplayer US • Shiny Vault",
+        name: "Charmander #109/091 (Shiny Rare)",
+        set: "SV: Paldean Fates (英語異色閃卡)",
+        condition: "NM (Near Mint)",
+        usd: 32.58,
+        psa10Usd: 115.00,
+        psaLabel: "Raw NM: $32.58 ｜ 異色小火龍入門必收",
+        trend: "+2.8%",
+        trendUp: true,
+        history: [28, 29, 30, 31, 31.8, 32.58],
+        img: `${BASE}/other/official-artwork/shiny/4.png`
+      },
+      {
+        id: "us-4",
+        cat: ["charmander-line", "chase-2026"],
+        source: "TCGplayer US • 246 筆掛單",
+        name: "Charizard ex #199/165 (SIR)",
+        set: "SV: Scarlet & Violet 151 (英語特繪)",
+        condition: "NM (Near Mint)",
+        usd: 279.79,
+        psa10Usd: 1061.77,
+        psaLabel: "PSA 9: $310.00 ｜ PSA 10 均價: $1,061.77",
+        trend: "+4.9%",
+        trendUp: true,
+        history: [225, 240, 252, 260, 271, 279.79],
+        img: `${BASE}/other/official-artwork/6.png`
+      },
+      {
+        id: "us-5",
+        cat: ["charmander-line", "chase-2026"],
+        source: "Limitless / TCGplayer US",
+        name: "Mega Charizard X ex #125/094 (SIR)",
+        set: "ME02: Phantasmal Flames (英語主流)",
+        condition: "NM (Near Mint)",
+        usd: 514.65,
+        psa10Usd: 1450.00,
+        psaLabel: "普通版 #013: $4.14 ｜ 全圖 #109: $19.29 ｜ 金卡 #130: $166.38",
+        trend: "-3.1%",
+        trendUp: false,
+        history: [680, 590, 540, 525, 520, 514.65],
+        img: `${BASE}/other/official-artwork/10034.png`
+      },
+      {
+        id: "us-6",
+        cat: ["chase-2026"],
+        source: "TCGplayer US • 2026 美國年度大熱",
+        name: "Mega Gengar ex #284/217 (SIR)",
+        set: "ME: Ascended Heroes (295張史上最大英版彈)",
+        condition: "NM (Near Mint)",
+        usd: 506.71,
+        psa10Usd: 1580.00,
+        psaLabel: "同彈 Pikachu ex #276: $491.08 ｜ Mega Dragonite ex: $357.73",
+        trend: "+8.5%",
+        trendUp: true,
+        history: [430, 455, 470, 485, 496, 506.71],
+        img: `${BASE}/other/official-artwork/10038.png`
+      },
+      {
+        id: "us-7",
+        cat: ["chase-2026"],
+        source: "TCGplayer / PriceCharting US",
+        name: "Umbreon ex #161/131 'Sunbreon' (SIR)",
+        set: "SV: Prismatic Evolutions (英語伊布神卡)",
+        condition: "NM (Near Mint)",
+        usd: 1147.59,
+        psa10Usd: 4109.50,
+        psaLabel: "PSA 9: $995.00 ｜ PSA 10 均價: $4,109.50",
+        trend: "+5.1%",
+        trendUp: true,
+        history: [960, 1010, 1050, 1090, 1130, 1147.59],
+        img: `${BASE}/other/official-artwork/197.png`
+      },
+      {
+        id: "us-8",
+        cat: ["charmander-line", "chase-2026"],
+        source: "US Graded Auction Benchmark",
+        name: "Charizard 1st Edition Base Set (1999 WOTC)",
+        set: "1999 Base Set 初版英語殿堂級收藏",
+        condition: "PSA 9 Mint (評級參考)",
+        usd: 31000.00,
+        psa10Usd: 335000.00,
+        psaLabel: "PSA 9 估值: $31,000 ｜ PSA 10 估值: ~$335,000",
+        trend: "+1.9%",
+        trendUp: true,
+        history: [29200, 29800, 30100, 30400, 30800, 31000],
+        img: `${BASE}/other/home/6.png`
+      }
+    ];
+
+    let tradeFilter = "all";
+    let currencyMode = "both"; // both | usd | twd
+    let tradeCart = [];
+
+    function formatPriceDisplay(usd) {
+      const twd = Math.round(usd * USD_TO_TWD).toLocaleString("en-US");
+      const usdStr = `$${usd.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      if (currencyMode === "usd") return { main: `${usdStr} USD`, sub: "US Market Price" };
+      if (currencyMode === "twd") return { main: `NT$ ${twd}`, sub: `美金原價 ${usdStr}` };
+      return { main: `${usdStr} USD`, sub: `≈ NT$ ${twd}` };
+    }
+
+    function renderTradeGrid() {
+      const sortMode = document.getElementById("tradeSort").value;
+      let list = tradeFilter === "all"
+        ? [...US_TRADE_LISTINGS]
+        : US_TRADE_LISTINGS.filter(item => item.cat.includes(tradeFilter));
+
+      if (sortMode === "desc") list.sort((a, b) => b.usd - a.usd);
+      if (sortMode === "asc") list.sort((a, b) => a.usd - b.usd);
+
+      const grid = document.getElementById("tradeGrid");
+      if (list.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:2rem; color:var(--slate-600); font-weight:700;">目前此分類尚無掛單，歡迎使用下方表單上架你的卡牌！</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(item => {
+        const pDisp = formatPriceDisplay(item.usd);
+        return `
+          <article class="trade-card">
+            <div class="trade-card-head">
+              <span class="us-source-tag">${item.source}</span>
+              <span class="trend-badge ${item.trendUp ? "trend-up" : "trend-down"}">${item.trendUp ? "▲" : "▼"} ${item.trend}</span>
+            </div>
+
+            <div class="trade-visual-row">
+              <div class="trade-thumb-box" onclick="openTradeTrendModal('${item.id}')" title="查看美國 6 個月價格走勢">
+                <img src="${item.img}" alt="${item.name}" onerror="this.src='${BASE}/other/official-artwork/4.png'" />
+              </div>
+              <div>
+                <h3 class="trade-card-title">${item.name}</h3>
+                <div class="trade-card-set">${item.set}</div>
+                <div class="trade-cond-row">
+                  <span class="cond-pill">${item.condition}</span>
+                  <span class="cond-pill" style="cursor:pointer; background:#eff6ff; color:#1d4ed8;" onclick="openTradeTrendModal('${item.id}')">📈 走勢圖</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="trade-price-panel">
+              <div class="price-main-row">
+                <span class="usd-big">${pDisp.main}</span>
+                <span class="ntd-sub">${pDisp.sub}</span>
+              </div>
+              <div class="psa-line">
+                <span>${item.psaLabel}</span>
+              </div>
+            </div>
+
+            <div class="trade-btn-row">
+              <button class="btn-buy" onclick="addToTradeCart('${item.id}', 'buy')">加入購買 (${pDisp.main})</button>
+              <button class="btn-swap" onclick="addToTradeCart('${item.id}', 'swap')">🤝 發起以卡換卡</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function filterTrade(cat, btn) {
+      tradeFilter = cat;
+      btn.parentElement.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderTradeGrid();
+    }
+
+    function setCurrencyMode(mode, btn) {
+      currencyMode = mode;
+      btn.parentElement.querySelectorAll(".curr-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderTradeGrid();
+    }
+
+    function addToTradeCart(id, mode) {
+      const item = US_TRADE_LISTINGS.find(x => x.id === id);
+      if (!item) return;
+      tradeCart.push({ ...item, mode });
+      updateCartCounters();
+      showToast(mode === "buy" ? `已加入購買清單：${item.name}` : `已加入以卡換卡清單：${item.name}`);
+    }
+
+    function updateCartCounters() {
+      document.getElementById("cartCount").textContent = tradeCart.length;
+      document.getElementById("cartCountInline").textContent = tradeCart.length;
+    }
+
+    function openCartModal() {
+      const listEl = document.getElementById("cartList");
+      if (tradeCart.length === 0) {
+        listEl.innerHTML = `<div style="text-align:center; padding:1.5rem; color:var(--slate-600); font-weight:700;">交易清單目前是空的，快從美國市集挑選心儀的卡牌吧！</div>`;
+      } else {
+        listEl.innerHTML = tradeCart.map((c, idx) => `
+          <div class="cart-row">
+            <div style="display:flex; align-items:center; gap:0.65rem;">
+              <img src="${c.img}" alt="" />
+              <div>
+                <div style="font-weight:800; font-size:0.88rem;">${c.name}</div>
+                <div style="font-size:0.74rem; color:var(--slate-600);">
+                  ${c.mode === "buy" ? "💵 美金直購" : "🤝 以卡換卡提案"} • $${c.usd.toFixed(2)} USD (約 NT$ ${Math.round(c.usd * USD_TO_TWD).toLocaleString()})
+                </div>
+              </div>
+            </div>
+            <button onclick="removeFromCart(${idx})" style="border:none; background:#fee2e2; color:#dc2626; font-weight:800; border-radius:8px; padding:0.25rem 0.55rem; cursor:pointer;">移除</button>
+          </div>
+        `).join("");
+      }
+
+      const sumUsd = tradeCart.reduce((acc, c) => acc + c.usd, 0);
+      document.getElementById("cartTotalUsd").textContent = `$${sumUsd.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD`;
+      document.getElementById("cartTotalNtd").textContent = `約 NT$ ${Math.round(sumUsd * USD_TO_TWD).toLocaleString("en-US")} (匯率 ${USD_TO_TWD})`;
+      document.getElementById("cartModal").classList.add("open");
+    }
+
+    function removeFromCart(idx) {
+      tradeCart.splice(idx, 1);
+      updateCartCounters();
+      openCartModal();
+    }
+
+    function checkoutTrade() {
+      if (tradeCart.length === 0) { showToast("請先加入至少一張卡牌！"); return; }
+      const count = tradeCart.length;
+      tradeCart = [];
+      updateCartCounters();
+      closeModal("cartModal");
+      showToast(`✅ 已成功送出 ${count} 張卡牌的美國市集交易／交換提案！`);
+    }
+
+    function postNewListing(e) {
+      e.preventDefault();
+      const name = document.getElementById("postCardName").value.trim();
+      const set = document.getElementById("postCardSet").value.trim();
+      const condition = document.getElementById("postCardCond").value;
+      const usd = parseFloat(document.getElementById("postCardUsd").value);
+      if (!name || !set || isNaN(usd)) return;
+
+      const artId = name.toLowerCase().includes("charizard") || name.includes("噴火龍") ? 6 : 4;
+      US_TRADE_LISTINGS.unshift({
+        id: "user-" + Date.now(),
+        cat: ["user-post", "charmander-line"],
+        source: "玩家自訂掛單 • US Benchmark",
+        name,
+        set,
+        condition,
+        usd,
+        psa10Usd: usd * 3.2,
+        psaLabel: `自訂美元掛單 • 依 1 USD = ${USD_TO_TWD} TWD 同步換算`,
+        trend: "NEW",
+        trendUp: true,
+        history: [usd * 0.85, usd * 0.9, usd * 0.93, usd * 0.96, usd * 0.98, usd],
+        img: `${BASE}/other/official-artwork/${artId}.png`
+      });
+
+      e.target.reset();
+      renderTradeGrid();
+      showToast(`🎉 已將「${name}」上架至美國市場交易區！`);
+    }
+
+    function openTradeTrendModal(id) {
+      const item = US_TRADE_LISTINGS.find(x => x.id === id);
+      if (!item) return;
+
+      document.getElementById("modalImg").src = item.img;
+      document.getElementById("modalImg").className = "";
+      document.getElementById("modalEra").textContent = item.source;
+      document.getElementById("modalTitle").textContent = item.name;
+      document.getElementById("modalDesc").textContent = `${item.set} ｜ 品相：${item.condition}`;
+
+      const trendBox = document.getElementById("modalTrendBox");
+      trendBox.style.display = "block";
+
+      const pts = item.history;
+      const minV = Math.min(...pts) * 0.92;
+      const maxV = Math.max(...pts) * 1.06;
+      const months = ["07月", "08月", "09月", "10月", "11月", "12月"];
+
+      const coords = pts.map((v, i) => {
+        const x = 35 + i * 78;
+        const y = 85 - ((v - minV) / (maxV - minV || 1)) * 62;
+        return { x, y, v, m: months[i] };
+      });
+
+      const polyline = coords.map(c => `${c.x},${c.y}`).join(" ");
+      const svg = document.getElementById("trendSvg");
+      svg.innerHTML = `
+        <polyline points="${polyline}" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        ${coords.map(c => `
+          <circle cx="${c.x}" cy="${c.y}" r="4.5" fill="#ff5722" stroke="#fff" stroke-width="1.5"/>
+          <text x="${c.x}" y="108" text-anchor="middle" font-size="10" fill="#64748b" font-weight="700">${c.m}</text>
+          <text x="${c.x}" y="${c.y - 9}" text-anchor="middle" font-size="9.5" fill="#0f172a" font-weight="800">$${c.v >= 1000 ? Math.round(c.v).toLocaleString() : c.v.toFixed(0)}</text>
+        `).join("")}
+      `;
+
+      document.getElementById("modalTrendRange").textContent = `最新 $${item.usd.toLocaleString()} USD`;
+      document.getElementById("modalPsaCompare").innerHTML = `<span>${item.psaLabel}</span><span>約 NT$ ${Math.round(item.usd * USD_TO_TWD).toLocaleString()}</span>`;
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    /* ============================================================
+       HOTTEST TCG CARDS (DEC 2026) & TAIWAN TIME EVENTS
+       ============================================================ */
+    const HOT_TCG_CARDS = [
+      {
+        cat: ["m7"], theme: "tcg-theme-steel", rarity: "MUR / SAR", hp: "HP 330",
+        name: "超級路卡利歐Z ex", set: "M7《波導探求者》• 繁中版 12/4(五) 發售",
+        move: "代表焦點：鋼屬性新王牌 • 10包組合PLUS同步上市",
+        art: `${BASE}/other/official-artwork/10059.png`, priceTag: "12月新彈焦點",
+        note: "繁中版每包建議售價 NT$54，12/4 台灣通路開賣，鋼系與波導主題熱度最高！"
+      },
+      {
+        cat: ["30th", "charizard"], theme: "tcg-theme-fire", rarity: "30th 復刻", hp: "HP 120",
+        name: "噴火龍（30週年經典復刻 137/103）", set: "M6a《30th CELEBRATION》• 紀念閃卡",
+        move: "經典招式：能量燃燒 / 火焰漩渦 100",
+        art: `${BASE}/other/official-artwork/6.png`, priceTag: "追卡熱門 Top 6",
+        note: "致敬 1996 年初代擴充包卡面！全卡閃卡規格，台灣與美國收藏家必收神卡。"
+      },
+      {
+        cat: ["30th"], theme: "tcg-theme-rgb", rarity: "RGB 紅/藍/綠", hp: "HP 180",
+        name: "夢幻 RGB ＆ 夢幻 ex（FUR 135/103）", set: "M6a《30th CELEBRATION》• YOSHIROTTEN",
+        move: "特殊工藝：Futuristic Rare 未來炫彩箔紋",
+        art: `${BASE}/other/official-artwork/151.png`, priceTag: "30週年天價夢幻卡",
+        note: "RGB 紅藍綠三色紀念版與 FUR 未來稀有度並列 30 週年卡包最高人氣指標！"
+      },
+      {
+        cat: ["30th"], theme: "tcg-theme-electric", rarity: "SAR 晝／夜", hp: "HP 200",
+        name: "皮卡丘 ex（白天 126 / 夜晚 127 SAR）", set: "M6a《30th CELEBRATION》• 30位畫師聯名",
+        move: "收藏亮點：每包必中 1 張 30 週年插畫師皮卡丘閃卡",
+        art: `${BASE}/other/official-artwork/25.png`, priceTag: "全圖鑑熱搜",
+        note: "日夜雙版本 SAR 與 30 位知名繪師共 30 款皮卡丘閃卡，掀起開盒換卡熱潮。"
+      },
+      {
+        cat: ["charizard"], theme: "tcg-theme-fire", rarity: "SR / SAR", hp: "HP 360",
+        name: "超級噴火龍X ex（《烈獄狂火》/ PFL）", set: "MEGA 系列 • 美/日/繁中跨區熱銷",
+        move: "代表屬性：炎 × 龍 • 美國 SIR 市價 $514.65 USD",
+        art: `${BASE}/other/official-artwork/10034.png`, priceTag: "火系人氣高罕",
+        note: "從小火龍進化的暗黑藍焰超級噴火龍X，在美台兩地單卡市場皆維持超高人氣。"
+      },
+      {
+        cat: ["pocket"], theme: "tcg-theme-psychic", rarity: "線上雙屬性", hp: "HP 150",
+        name: "雙元融合：超級超夢 X ＆ 冬日限定異圖", set: "《Pokémon TCG Pocket》線上版 • 12月活動",
+        move: "新機制：雙屬性左右異色卡面＋基礎寶可夢 ex",
+        art: `${BASE}/other/official-artwork/10043.png`, priceTag: "免費領 84 沙漏",
+        note: "11/26～12/26 14:00 完成冬日佳節任務送雙元融合卡包 10 包與 3 張節慶異圖！"
+      }
+    ];
+
+    const TW_EVENTS = [
+      {
+        type: "offline", status: "live", statusText: "🔴 進行中（12/4 新品開賣）",
+        title: "Pokémon Center TAIPEI 卡牌30週年新品開賣 ＆「與你一起 Holiday！」",
+        timeTW: "新品 12/04(五) 開賣｜Holiday 活動 12/05(六) ～ 2027/01/03(日)",
+        desc: "推出 8 款 30 週年卡套(NT$260起)、展示框(NT$880)、對戰桌墊(NT$860)；滿 NT$1,500 贈禮卡 4 入組，PChome 24h 12/4 16:00 同步開賣。",
+        loc: "📍 新光三越台北信義新天地 A11 3F（12/4、5、12、13、19、25-27 需於 10:00-10:45 領整理券）",
+        img: `${BASE}/other/home/25.png`
+      },
+      {
+        type: "offline", status: "soon", statusText: "🔥 本週五開賣（12/04）",
+        title: "PTCG 繁中版最新彈《波導探求者》（M7）台灣正式發售 ＆ 卡牌日對戰",
+        timeTW: "2026/12/04（五）全台開賣｜12月每週道館賽 14:00～18:00",
+        desc: "收錄「超級路卡利歐Z ex」全新戰力！同步推出 10 包組合 PLUS (NT$594) 與加值組合 (NT$2,230)；全台授權卡店舉辦寶可夢卡牌日對戰。",
+        loc: "📍 全台 7-ELEVEN、寶可夢中心台北、各大授權卡牌道館",
+        img: `${BASE}/other/home/10059.png`
+      },
+      {
+        type: "online", status: "live", statusText: "🔴 進行中（12/1～12/7）",
+        title: "《Pokémon GO》熱帶樂園 ＆ GO Pass：12 月",
+        timeTW: "2026/12/01（二）10:00 ～ 12/07（一）20:00（台灣時間）",
+        desc: "Mega 呆河馬首度解鎖「超級頂尖級」並學會「潑冷水＋」；12/4 10:00 起阿羅拉椰蛋樹登場，同步開跑 12 月 GO Pass。",
+        loc: "🌐 線上全球同步（《Pokémon GO》遊戲內）",
+        img: `${BASE}/other/home/10071.png`
+      },
+      {
+        type: "online", status: "live", statusText: "🔴 進行中（至 12/26 14:00）",
+        title: "《Pokémon TCG Pocket》冬日佳節主題特典卡活動",
+        timeTW: "2026/11/26（四）14:00 ～ 12/26（六）14:00（台灣時間）",
+        desc: "完成任務免費領取 84 個開包沙漏、10 包「雙元融合」卡包，以及驚角鹿、霜奶仙、信使鳥冬日限定異圖特典卡！",
+        loc: "🌐 線上《Pokémon TCG Pocket》手機遊戲內",
+        img: `${BASE}/other/home/225.png`
+      },
+      {
+        type: "offline", status: "live", statusText: "🔴 全台巡迴中（今日板橋開跑）",
+        title: "《寶可夢》30 週年主題快閃店 — 北中南 8 站巡迴",
+        timeTW: "南港 LaLaport 至 12/13｜板橋大遠百 12/01～1/4｜林口三井 12/02～12/27",
+        desc: "設動畫 30 年回憶牆！高雄夢時代(12/11起)、新竹SOGO(12/17起)、台中中友(12/19起)、台南西門(12/23起)接力登場。",
+        loc: "📍 台北／新北／新竹／台中／台南／高雄 8 大百貨商場",
+        img: `${BASE}/other/home/4.png`
+      },
+      {
+        type: "online", status: "soon", statusText: "🔥 複製噴火龍回歸（12/19）",
+        title: "《Pokémon GO》複製特別團體戰日（複製噴火龍 ＆ 裝甲超夢）",
+        timeTW: "2026/12/19（六）06:00～21:00｜裝甲超夢 14:00～17:00（台灣時間）",
+        desc: "超稀有劇場版「複製噴火龍、複製妙蛙花、複製水箭龜、複製皮卡丘」回歸團體戰；14:00-17:00 裝甲超夢登場！",
+        loc: "🌐 線上《Pokémon GO》（遠距上限提升至 20 次）",
+        img: `${BASE}/other/home/150.png`
+      }
+    ];
+
+    /* ============================================================
+       POKEDEX CORE DATA
+       ============================================================ */
+    const POKEMON_DB = {
+      "0001": {
+        key: "0001", no: "No.0001", name: "妙蛙種子", jp: "フシギダネ", en: "Bulbasaur",
+        types: ["草", "毒"], theme: "grass", height: "0.7m", weight: "6.9kg", gender: "♂ / ♀",
+        category: "種子寶可夢", artId: 1, hasDream: true, hasClassic: true,
+        abilities: [{ name: "茂盛", desc: "ＨＰ減少的時候，草屬性的招式威力會提高。" }],
+        lores: [{ ver: "經典圖鑑", text: "從出生時開始背上就有一顆植物的種子。種子會隨著身體一起長大。" }],
+        stats: [45, 49, 49, 65, 65, 45]
+      },
+      "0002": {
+        key: "0002", no: "No.0002", name: "妙蛙草", jp: "フシギソウ", en: "Ivysaur",
+        types: ["草", "毒"], theme: "grass", height: "1.0m", weight: "13.0kg", gender: "♂ / ♀",
+        category: "種子寶可夢", artId: 2, hasDream: true, hasClassic: true,
+        abilities: [{ name: "茂盛", desc: "ＨＰ減少的時候，草屬性的招式威力會提高。" }],
+        lores: [{ ver: "經典圖鑑", text: "當背上的花苞長大到快要開花的程度時，似乎會散發出甜美的香氣。" }],
+        stats: [60, 62, 63, 80, 80, 60]
+      },
+      "0003": {
+        key: "0003", no: "No.0003", name: "妙蛙花", jp: "フシギバナ", en: "Venusaur",
+        types: ["草", "毒"], theme: "grass", height: "2.0m", weight: "100.0kg", gender: "♂ / ♀",
+        category: "種子寶可夢", artId: 3, hasDream: true, hasClassic: true,
+        abilities: [{ name: "茂盛", desc: "ＨＰ減少的時候，草屬性的招式威力會提高。" }],
+        lores: [{ ver: "經典圖鑑", text: "充沛的太陽光線會讓牠背上的花朵綻放鮮豔的色彩，釋放安撫人心的香氣。" }],
+        stats: [80, 82, 83, 100, 100, 80]
+      },
+      "0004": {
+        key: "0004", no: "No.0004", name: "小火龍", jp: "ヒトカゲ", en: "Charmander",
+        types: ["火"], theme: "fire", height: "0.6m", weight: "8.5kg", gender: "♂ / ♀",
+        category: "蜥蜴寶可夢", artId: 4, hasDream: true, hasClassic: true,
+        abilities: [
+          { name: "猛火", desc: "ＨＰ減少的時候，火屬性的招式威力會提高。" },
+          { name: "太陽之力（隱藏特性）", desc: "晴朗天氣時，特攻會提高，但每回合ＨＰ會減少。" }
+        ],
+        lores: [
+          { ver: "官方圖鑑", text: "尾巴上燃燒的火焰是小火龍生命力的象徵。在牠沒有活力時，火勢會變弱。" },
+          { ver: "紅/綠經典", text: "天生喜歡熱的東西。據說當牠被雨淋濕時，尾巴的尖端會冒出白煙。" },
+          { ver: "動畫印象", text: "即使在安靜的地方仔細傾聽，也能聽到牠尾巴尖端發出的劈啪燃燒聲。" }
+        ],
+        stats: [39, 52, 43, 60, 50, 65]
+      },
+      "0005": {
+        key: "0005", no: "No.0005", name: "火恐龍", jp: "リザード", en: "Charmeleon",
+        types: ["火"], theme: "fire", height: "1.1m", weight: "19.0kg", gender: "♂ / ♀",
+        category: "火焰寶可夢", artId: 5, hasDream: true, hasClassic: true,
+        abilities: [{ name: "猛火", desc: "ＨＰ減少的時候，火屬性的招式威力會提高。" }],
+        lores: [{ ver: "官方圖鑑", text: "當揮動燃燒著的尾巴時，周圍的溫度會不斷上升，讓對手陷入痛苦。" }],
+        stats: [58, 64, 58, 80, 65, 80]
+      },
+      "0006": {
+        key: "0006", no: "No.0006", name: "噴火龍", jp: "リザードン", en: "Charizard",
+        types: ["火", "飛行"], theme: "fire", height: "1.7m", weight: "90.5kg", gender: "♂ / ♀",
+        category: "火焰寶可夢", artId: 6, hasDream: true, hasClassic: true,
+        abilities: [{ name: "猛火", desc: "ＨＰ減少的時候，火屬性的招式威力會提高。" }],
+        lores: [{ ver: "官方圖鑑", text: "當噴火龍憤怒至極時，尾巴前端就會燃起藍白色的火焰。" }],
+        stats: [78, 84, 78, 109, 85, 100]
+      },
+      "0006X": {
+        key: "0006X", no: "No.0006", name: "超級噴火龍Ｘ", jp: "メガリザードンX", en: "Mega Charizard X",
+        types: ["火", "龍"], theme: "dragon", height: "1.7m", weight: "110.5kg", gender: "♂ / ♀",
+        category: "火焰寶可夢", artId: 10034, hasDream: false, hasClassic: false,
+        abilities: [{ name: "硬爪", desc: "接觸到對手的招式威力會提高。" }],
+        lores: [{ ver: "官方圖鑑", text: "會在空中四處飛翔尋找強大的對手。在面對比自己弱小的對手時，牠不會吐出那可熔化一切的高溫火焰。" }],
+        stats: [78, 130, 111, 130, 85, 100]
+      },
+      "0006Y": {
+        key: "0006Y", no: "No.0006", name: "超級噴火龍Ｙ", jp: "メガリザードンY", en: "Mega Charizard Y",
+        types: ["火", "飛行"], theme: "fire", height: "1.7m", weight: "100.5kg", gender: "♂ / ♀",
+        category: "火焰寶可夢", artId: 10035, hasDream: false, hasClassic: false,
+        abilities: [{ name: "日照", desc: "出場時，會將天氣變為晴朗。" }],
+        lores: [{ ver: "官方圖鑑", text: "透過超級進化獲得了驚人的飛行能力，飛行的高度甚至能超過噴射機。" }],
+        stats: [78, 104, 78, 159, 115, 100]
+      },
+      "0006G": {
+        key: "0006G", no: "No.0006", name: "超極巨化 噴火龍", jp: "キョダイマックス リザードン", en: "Gigantamax Charizard",
+        types: ["火", "飛行"], theme: "fire", height: "28m+", weight: "999.99kg", gender: "♂ / ♀",
+        category: "火焰寶可夢", artId: 10196, hasDream: false, hasClassic: false,
+        abilities: [{ name: "猛火", desc: "ＨＰ減少的時候，火屬性的招式威力會提高。" }],
+        lores: [{ ver: "官方圖鑑", text: "超極巨化之力不僅讓噴火龍變得更加巨大，還讓牠獲得了熊熊燃燒的翅膀。" }],
+        stats: [78, 84, 78, 109, 85, 100]
+      },
+      "0007": {
+        key: "0007", no: "No.0007", name: "傑尼龜", jp: "ゼニガメ", en: "Squirtle",
+        types: ["水"], theme: "water", height: "0.5m", weight: "9.0kg", gender: "♂ / ♀",
+        category: "小龜寶可夢", artId: 7, hasDream: true, hasClassic: true,
+        abilities: [{ name: "激流", desc: "ＨＰ減少的時候，水屬性的招式威力會提高。" }],
+        lores: [{ ver: "經典圖鑑", text: "遇到危險時會把四肢縮進甲殼裡保護自己，同時從嘴裡噴出強力的水柱。" }],
+        stats: [44, 48, 65, 50, 64, 43]
+      },
+      "0008": {
+        key: "0008", no: "No.0008", name: "卡咪龜", jp: "カメール", en: "Wartortle",
+        types: ["水"], theme: "water", height: "1.0m", weight: "22.5kg", gender: "♂ / ♀",
+        category: "龜寶可夢", artId: 8, hasDream: true, hasClassic: true,
+        abilities: [{ name: "激流", desc: "ＨＰ減少的時候，水屬性的招式威力會提高。" }],
+        lores: [{ ver: "經典圖鑑", text: "毛茸茸的長尾巴是長壽的象徵，年紀越大，尾巴的顏色也會變得越深。" }],
+        stats: [59, 63, 80, 65, 80, 58]
+      },
+      "0009": {
+        key: "0009", no: "No.0009", name: "水箭龜", jp: "カメックス", en: "Blastoise",
+        types: ["水"], theme: "water", height: "1.6m", weight: "85.5kg", gender: "♂ / ♀",
+        category: "甲殼寶可夢", artId: 9, hasDream: true, hasClassic: true,
+        abilities: [{ name: "激流", desc: "ＨＰ減少的時候，水屬性的招式威力會提高。" }],
+        lores: [{ ver: "經典圖鑑", text: "甲殼上搭載著兩門高壓水砲，能精準擊中50公尺外的空罐。" }],
+        stats: [79, 83, 100, 85, 105, 78]
+      }
+    };
+
+    const PAGER_ORDER = ["0001", "0002", "0003", "0004", "0005", "0006", "0007", "0008", "0009"];
+    const STAT_LABELS = ["HP", "攻擊", "防禦", "特攻", "特防", "速度"];
+
+    let currentKey = "0004";
+    let isShiny = false;
+    let currentArtStyle = "official";
+    let isBackView = false;
+
+    function renderTCGCards(filter = "all") {
+      const grid = document.getElementById("tcgGrid");
+      const list = filter === "all" ? HOT_TCG_CARDS : HOT_TCG_CARDS.filter(c => c.cat.includes(filter));
+      grid.innerHTML = list.map(c => `
+        <div class="tcg-item">
+          <div class="tcg-foil-card ${c.theme}" onclick='openSimpleLightbox("${c.rarity}", "${c.name}", "${c.set}", "${c.art}", false)'>
+            <div class="tcg-top-bar"><span class="tcg-rarity-badge">${c.rarity}</span><span>${c.hp}</span></div>
+            <div class="tcg-art-box"><img src="${c.art}" alt="${c.name}" /></div>
+            <div class="tcg-card-footer">
+              <div class="tcg-card-name">${c.name}</div>
+              <div class="tcg-card-set">${c.set}</div>
+              <div class="tcg-card-move">${c.move}</div>
+            </div>
+          </div>
+          <div class="tcg-meta-info">
+            <div class="tcg-price-row"><span>🔥 ${c.priceTag}</span></div>
+            <p style="color:var(--slate-600); line-height:1.45;">${c.note}</p>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function filterTCG(cat, btn) {
+      btn.parentElement.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderTCGCards(cat);
+    }
+
+    function renderEvents(filter = "all") {
+      const grid = document.getElementById("eventsGrid");
+      let list = TW_EVENTS;
+      if (filter === "online" || filter === "offline") list = TW_EVENTS.filter(ev => ev.type === filter);
+      else if (filter === "live") list = TW_EVENTS.filter(ev => ev.status === "live" || ev.statusText.includes("本週"));
+
+      grid.innerHTML = list.map(ev => `
+        <article class="event-card">
+          <div class="event-card-top">
+            <div style="display:flex; flex-direction:column; gap:0.45rem;">
+              <div class="event-badges">
+                <span class="ev-tag ${ev.type === "online" ? "ev-online" : "ev-offline"}">${ev.type === "online" ? "🌐 線上活動" : "📍 台灣線下實體"}</span>
+                <span class="ev-tag ${ev.status === "live" ? "ev-live" : "ev-soon"}">${ev.statusText}</span>
+              </div>
+              <h3 class="event-title">${ev.title}</h3>
+            </div>
+            <img class="event-thumb" src="${ev.img}" alt="" onerror="this.src='${BASE}/other/official-artwork/4.png'" />
+          </div>
+          <div class="event-time-box">🕒 台灣時間：${ev.timeTW}</div>
+          <p class="event-desc">${ev.desc}</p>
+          <div class="event-loc">${ev.loc}</div>
+        </article>
+      `).join("");
+    }
+
+    function filterEvents(type, btn) {
+      btn.parentElement.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderEvents(type);
+    }
+
+    function startTaiwanClock() {
+      const el = document.getElementById("twClock");
+      const update = () => {
+        const fmt = new Intl.DateTimeFormat("zh-TW", {
+          timeZone: "Asia/Taipei", year: "numeric", month: "2-digit", day: "2-digit",
+          weekday: "short", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+        }).format(new Date());
+        el.textContent = `🇹🇼 ${fmt} (UTC+8)`;
+      };
+      update();
+      setInterval(update, 1000);
+    }
+
+    function getSpriteUrl(p, style, shiny, back) {
+      const id = p.artId;
+      if (style === "official") return shiny ? `${BASE}/other/official-artwork/shiny/${id}.png` : `${BASE}/other/official-artwork/${id}.png`;
+      if (style === "home") return shiny ? `${BASE}/other/home/shiny/${id}.png` : `${BASE}/other/home/${id}.png`;
+      if (style === "dream") return p.hasDream ? `${BASE}/other/dream-world/${id}.svg` : `${BASE}/other/official-artwork/${id}.png`;
+      if (style === "showdown") {
+        if (back && shiny) return `${BASE}/other/showdown/back/shiny/${id}.gif`;
+        if (back) return `${BASE}/other/showdown/back/${id}.gif`;
+        if (shiny) return `${BASE}/other/showdown/shiny/${id}.gif`;
+        return `${BASE}/other/showdown/${id}.gif`;
+      }
+      if (style === "gen5") {
+        if (!p.hasClassic) return `${BASE}/other/showdown/${shiny ? "shiny/" : ""}${id}.gif`;
+        if (back && shiny) return `${BASE}/versions/generation-v/black-white/animated/back/shiny/${id}.gif`;
+        if (back) return `${BASE}/versions/generation-v/black-white/animated/back/${id}.gif`;
+        if (shiny) return `${BASE}/versions/generation-v/black-white/animated/shiny/${id}.gif`;
+        return `${BASE}/versions/generation-v/black-white/animated/${id}.gif`;
+      }
+      return `${BASE}/other/official-artwork/${id}.png`;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 2500);
+    }
+
+    function updateHeroImage() {
+      const p = POKEMON_DB[currentKey];
+      const img = document.getElementById("pokemonImg");
+      const backBtn = document.getElementById("backViewBtn");
+      const supportsBack = currentArtStyle === "showdown" || (currentArtStyle === "gen5" && p.hasClassic);
+      backBtn.style.display = supportsBack ? "inline-flex" : "none";
+      if (!supportsBack) isBackView = false;
+      backBtn.classList.toggle("active", isBackView);
+
+      document.getElementById("dreamTabBtn").style.display = p.hasDream ? "inline-block" : "none";
+      document.getElementById("gen5TabBtn").style.display = p.hasClassic ? "inline-block" : "none";
+
+      if ((currentArtStyle === "dream" && !p.hasDream) || (currentArtStyle === "gen5" && !p.hasClassic)) {
+        currentArtStyle = "official";
+        document.querySelectorAll(".style-tab").forEach((t, i) => t.classList.toggle("active", i === 0));
+      }
+      img.classList.toggle("pixelated", currentArtStyle === "gen5");
+      img.src = getSpriteUrl(p, currentArtStyle, isShiny, isBackView);
+    }
+
+    function setArtStyle(style, btnEl) {
+      currentArtStyle = style;
+      document.querySelectorAll(".style-tab").forEach(b => b.classList.remove("active"));
+      btnEl.classList.add("active");
+      updateHeroImage();
+    }
+
+    function toggleBackView() { isBackView = !isBackView; updateHeroImage(); }
+
+    function toggleShiny() {
+      isShiny = !isShiny;
+      const btn = document.getElementById("shinyBtn");
+      btn.classList.toggle("active", isShiny);
+      btn.textContent = isShiny ? "✨ 異色模式 ON" : "✨ 異色型態";
+      updateHeroImage();
+      renderGallery();
+    }
+
+    function loadPokemonByKey(key) {
+      const p = POKEMON_DB[key];
+      if (!p) return;
+      currentKey = key;
+
+      const stage = document.getElementById("visualStage");
+      stage.className = "visual-stage";
+      if (p.theme === "grass") stage.classList.add("type-theme-grass");
+      if (p.theme === "water") stage.classList.add("type-theme-water");
+      if (p.theme === "dragon") stage.classList.add("type-theme-dragon");
+      setParticleTheme(p.theme);
+
+      document.getElementById("flameMeterBox").style.display =
+        ["0004", "0005", "0006", "0006X", "0006Y", "0006G"].includes(key) ? "block" : "none";
+
+      document.getElementById("bgNumber").textContent = p.no;
+      document.getElementById("pokeNo").textContent = p.no;
+      document.getElementById("pokeForeign").textContent = `日文：${p.jp} / 英文：${p.en}`;
+      document.getElementById("pokeName").textContent = p.name;
+      updateHeroImage();
+
+      document.getElementById("typeBadges").innerHTML = p.types.map(t => `<span class="type-badge type-${t}">${t}</span>`).join("");
+      document.getElementById("loreTabs").innerHTML = p.lores.map((item, idx) => `<button class="lore-tab ${idx === 0 ? "active" : ""}" onclick="selectLore(${idx})">${item.ver}</button>`).join("");
+      document.getElementById("loreText").textContent = p.lores[0].text;
+      document.getElementById("pokeHeight").textContent = p.height;
+      document.getElementById("pokeWeight").textContent = p.weight;
+      document.getElementById("pokeGender").textContent = p.gender;
+      document.getElementById("pokeCategory").textContent = p.category;
+      document.getElementById("abilityPills").innerHTML = p.abilities.map((ab, idx) => `<span class="ability-pill" onclick="showAbilityDesc(${idx})">${ab.name} <span class="ability-q">?</span></span>`).join("");
+      showAbilityDesc(0);
+
+      renderStats(p.stats);
+      renderGallery();
+      renderEvolutionChain();
+      renderMiniDex();
+      updatePager();
+    }
+
+    function selectLore(idx) {
+      const p = POKEMON_DB[currentKey];
+      document.querySelectorAll(".lore-tab").forEach((el, i) => el.classList.toggle("active", i === idx));
+      document.getElementById("loreText").textContent = p.lores[idx].text;
+    }
+
+    function showAbilityDesc(idx) {
+      const p = POKEMON_DB[currentKey];
+      const ab = p.abilities[idx] || p.abilities[0];
+      document.getElementById("abilityDescBox").textContent = `【${ab.name}】${ab.desc}`;
+    }
+
+    function renderGallery() {
+      const p = POKEMON_DB[currentKey];
+      const id = p.artId;
+      document.getElementById("galleryTitle").textContent = `${p.name} 跨世代圖像典藏館（多畫風寫真）`;
+
+      let items = [
+        { era: "OFFICIAL ART", title: "官方標準立繪", sub: "現代圖鑑經典視覺", url: `${BASE}/other/official-artwork/${isShiny ? "shiny/" : ""}${id}.png`, pixel: false },
+        { era: "POKÉMON HOME", title: "HOME 3D 高畫質", sub: "Switch 世代立體模型", url: `${BASE}/other/home/${isShiny ? "shiny/" : ""}${id}.png`, pixel: false },
+        { era: "3D BATTLE FRONT", title: "3D 對戰動態（正面）", sub: "待機呼吸動作 GIF", url: `${BASE}/other/showdown/${isShiny ? "shiny/" : ""}${id}.gif`, pixel: false },
+        { era: "3D BATTLE BACK", title: "3D 對戰動態（背面）", sub: "實戰視角背面姿態", url: `${BASE}/other/showdown/back/${isShiny ? "shiny/" : ""}${id}.gif`, pixel: false }
+      ];
+      if (p.hasDream) items.splice(2, 0, { era: "DREAM WORLD", title: "夢境世界向量插畫", sub: "繪本風 SVG", url: `${BASE}/other/dream-world/${id}.svg`, pixel: false });
+      if (p.hasClassic) {
+        items = items.concat([
+          { era: "1996 GEN 1", title: "紅／藍版 原祖像素", sub: "Game Boy 初代像素", url: `${BASE}/versions/generation-i/red-blue/transparent/${id}.png`, pixel: true },
+          { era: "2000 CRYSTAL", title: "水晶版 初代動態圖", sub: "首次動態像素", url: `${BASE}/versions/generation-ii/crystal/animated/${id}.gif`, pixel: true },
+          { era: "2004 FRLG", title: "火紅／葉綠版 像素", sub: "GBA 關都重製", url: `${BASE}/versions/generation-iii/firered-leafgreen/${id}.png`, pixel: true },
+          { era: "2010 GEN 5", title: "黑／白版 全動態像素", sub: "2D 點陣動畫巔峰", url: `${BASE}/versions/generation-v/black-white/animated/${isShiny ? "shiny/" : ""}${id}.gif`, pixel: true }
+        ]);
+      }
+
+      document.getElementById("galleryGrid").innerHTML = items.map(it => `
+        <div class="gallery-card" onclick='openSimpleLightbox("${it.era}", "${p.name} — ${it.title}", "${it.sub}", "${it.url}", ${it.pixel})'>
+          <div class="gallery-img-stage">
+            <img src="${it.url}" alt="${it.title}" class="${it.pixel ? "pixel" : ""}" onerror="this.src='${BASE}/other/official-artwork/${id}.png'" />
+          </div>
+          <span class="gallery-era">${it.era}</span>
+          <div class="gallery-name">${it.title}</div>
+          <div class="gallery-sub">${it.sub}</div>
+        </div>
+      `).join("");
+    }
+
+    function openSimpleLightbox(era, title, desc, url, pixel) {
+      document.getElementById("modalImg").src = url;
+      document.getElementById("modalImg").className = pixel ? "pixel" : "";
+      document.getElementById("modalEra").textContent = era;
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalDesc").textContent = desc;
+      document.getElementById("modalTrendBox").style.display = "none";
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    function openCurrentHeroLightbox() {
+      const p = POKEMON_DB[currentKey];
+      openSimpleLightbox(currentArtStyle.toUpperCase(), `${p.name} 主舞台圖像`, isShiny ? "異色型態" : "標準型態", getSpriteUrl(p, currentArtStyle, isShiny, isBackView), currentArtStyle === "gen5");
+    }
+
+    function closeModal(id, e) {
+      if (!e || e.target.id === id || e.target.classList.contains("modal-close")) {
+        document.getElementById(id).classList.remove("open");
+      }
+    }
+
+    function renderStats(stats) {
+      const container = document.getElementById("statBarsContainer");
+      const maxStat = 165;
+      let html = "", total = 0;
+      stats.forEach((val, idx) => {
+        total += val;
+        const filledCount = Math.min(15, Math.max(1, Math.round((val / maxStat) * 15)));
+        let segs = "";
+        for (let i = 0; i < 15; i++) segs += `<div class="stat-seg ${i < filledCount ? "filled" : ""}"></div>`;
+        html += `<div class="stat-row"><span class="stat-name">${STAT_LABELS[idx]}</span><span class="stat-val">${val}</span><div class="stat-segments">${segs}</div></div>`;
+      });
+      container.innerHTML = html;
+      document.getElementById("bstValue").textContent = total;
+      renderRadarChart(stats);
+    }
+
+    function renderRadarChart(stats) {
+      const svg = document.getElementById("radarSvg");
+      const cx = 140, cy = 130, maxR = 86, maxVal = 165;
+      const getPoint = (angleIdx, radius) => {
+        const angle = (Math.PI * 2 * angleIdx) / 6 - Math.PI / 2;
+        return [cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)];
+      };
+      let gridPolygons = "";
+      [0.33, 0.66, 1].forEach(scale => {
+        gridPolygons += `<polygon points="${STAT_LABELS.map((_, i) => getPoint(i, maxR * scale).join(",")).join(" ")}" fill="none" stroke="#d5deec" stroke-width="1.2"/>`;
+      });
+      let axes = "", labels = "";
+      STAT_LABELS.forEach((lbl, i) => {
+        const [x, y] = getPoint(i, maxR);
+        const [lx, ly] = getPoint(i, maxR + 22);
+        axes += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#d5deec" stroke-width="1"/>`;
+        labels += `<text x="${lx}" y="${ly + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="#252e42">${lbl} ${stats[i]}</text>`;
+      });
+      const dataPts = stats.map((v, i) => getPoint(i, Math.min(maxR, (v / maxVal) * maxR)).join(",")).join(" ");
+      svg.innerHTML = `${gridPolygons}${axes}<polygon points="${dataPts}" fill="rgba(255, 87, 34, 0.28)" stroke="#ff5722" stroke-width="2.5"/>${labels}`;
+    }
+
+    function renderEvolutionChain() {
+      const makeCard = (k) => {
+        const item = POKEMON_DB[k];
+        return `
+          <div class="evo-card ${currentKey === k ? "current" : ""}" onclick="loadPokemonByKey('${k}'); scrollToTopCard();">
+            <div class="evo-dual-img">
+              <img class="main-art" src="${BASE}/other/official-artwork/${isShiny ? "shiny/" : ""}${item.artId}.png" alt="${item.name}" />
+              <img class="mini-gif" src="${BASE}/other/showdown/${isShiny ? "shiny/" : ""}${item.artId}.gif" alt="${item.name}" onerror="this.style.display='none'" />
+            </div>
+            <div class="mini-dex-no">${item.no}</div>
+            <div class="mini-dex-name">${item.name}</div>
+            <div class="type-badges" style="justify-content:center;">${item.types.map(t => `<span class="mini-type-chip type-${t}">${t}</span>`).join("")}</div>
+          </div>
+        `;
+      };
+      document.getElementById("evoChain").innerHTML = `
+        ${makeCard("0004")}
+        <div class="evo-arrow"><span class="arrow-icon">➔</span><span>Lv.16 進化</span></div>
+        ${makeCard("0005")}
+        <div class="evo-arrow"><span class="arrow-icon">➔</span><span>Lv.36 進化</span></div>
+        ${makeCard("0006")}
+      `;
+      document.getElementById("formsRow").innerHTML = ["0006X", "0006Y", "0006G"].map(makeCard).join("");
+    }
+
+    function renderMiniDex() {
+      document.getElementById("miniDexGrid").innerHTML = PAGER_ORDER.map(k => {
+        const item = POKEMON_DB[k];
+        return `
+          <div class="mini-dex-item ${currentKey === k ? "active" : ""}" onclick="loadPokemonByKey('${k}'); scrollToTopCard();">
+            <img src="${BASE}/other/home/${item.artId}.png" alt="${item.name}" onerror="this.src='${BASE}/other/official-artwork/${item.artId}.png'" />
+            <div class="mini-dex-no">${item.no}</div>
+            <div class="mini-dex-name">${item.name}</div>
+            <div class="type-badges" style="justify-content:center; gap:0.25rem;">
+              ${item.types.map(t => `<span class="mini-type-chip type-${t}" style="font-size:0.7rem; padding:0.15rem 0.5rem;">${t}</span>`).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updatePager() {
+      const baseKey = currentKey.startsWith("0006") ? "0006" : currentKey;
+      const idx = PAGER_ORDER.indexOf(baseKey);
+      const prevP = POKEMON_DB[PAGER_ORDER[(idx - 1 + PAGER_ORDER.length) % PAGER_ORDER.length]];
+      const nextP = POKEMON_DB[PAGER_ORDER[(idx + 1) % PAGER_ORDER.length]];
+      document.getElementById("prevNo").textContent = prevP.no;
+      document.getElementById("prevName").textContent = prevP.name;
+      document.getElementById("prevThumb").src = `${BASE}/${prevP.artId}.png`;
+      document.getElementById("nextNo").textContent = nextP.no;
+      document.getElementById("nextName").textContent = nextP.name;
+      document.getElementById("nextThumb").src = `${BASE}/${nextP.artId}.png`;
+    }
+
+    function navigateNeighbor(dir) {
+      const baseKey = currentKey.startsWith("0006") ? "0006" : currentKey;
+      const idx = PAGER_ORDER.indexOf(baseKey);
+      loadPokemonByKey(PAGER_ORDER[(idx + dir + PAGER_ORDER.length) % PAGER_ORDER.length]);
+    }
+
+    function scrollToTopCard() { document.getElementById("pokedex-main").scrollIntoView({ behavior: "smooth", block: "start" }); }
+
+    function setFlameMood(mood, btnEl) {
+      document.querySelectorAll(".flame-btn").forEach(b => b.classList.remove("active"));
+      btnEl.classList.add("active");
+      const tag = document.getElementById("flameStatusTag");
+      const cap = document.getElementById("flameCaption");
+      const img = document.getElementById("pokemonImg");
+      if (mood === "normal") { tag.textContent = "元氣滿滿"; cap.textContent = "尾巴上的火焰穩定燃燒著，代表小火龍現在身體健康、活力充沛！"; img.style.filter = "drop-shadow(0 20px 26px rgba(24, 30, 44, 0.24))"; }
+      else if (mood === "battle") { tag.textContent = "猛火狀態 🔥"; cap.textContent = "戰意高昂！猛火特性隨時準備發動，尾巴火焰正劇烈高溫燃燒！"; img.style.filter = "drop-shadow(0 0 32px rgba(255, 77, 26, 0.78))"; }
+      else if (mood === "weak") { tag.textContent = "火勢微弱"; cap.textContent = "在沒有活力時，尾巴的火勢會明顯變弱，記得帶牠去寶可夢中心休息！"; img.style.filter = "grayscale(0.28) brightness(0.9)"; }
+      else if (mood === "rain") { tag.textContent = "尖端冒白煙"; cap.textContent = "被雨淋濕時尾巴尖端會冒出白煙！快幫忙撐傘或躲進避雨處吧！"; img.style.filter = "drop-shadow(0 16px 24px rgba(45, 156, 219, 0.44))"; }
+    }
+
+    function playPokemonCry() {
+      const p = POKEMON_DB[currentKey];
+      const audio = new Audio(`https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/latest/${p.artId}.ogg`);
+      audio.volume = 0.45;
+      audio.play().then(() => showToast(`🔊 正在播放 ${p.name} 的官方圖鑑叫聲！`)).catch(() => showToast(`🔊 播放 ${p.name} 叫聲`));
+    }
+
+    function handleSearch(e) {
+      e.preventDefault();
+      const raw = document.getElementById("searchInput").value.trim().toLowerCase();
+      if (!raw) return;
+      const found = Object.values(POKEMON_DB).find(p =>
+        p.key.toLowerCase() === raw || p.no.toLowerCase().includes(raw) || p.name.includes(raw) || p.en.toLowerCase().includes(raw)
+      );
+      if (found) { loadPokemonByKey(found.key); scrollToTopCard(); showToast(`已載入 ${found.no} ${found.name}`); }
+      else showToast("找不到符合的寶可夢（收錄 No.0001~0009 與噴火龍特別樣子）");
+    }
+
+    let particleColor = "rgba(255, 95, 31, 0.55)";
+    function setParticleTheme(theme) {
+      if (theme === "grass") particleColor = "rgba(72, 184, 92, 0.45)";
+      else if (theme === "water") particleColor = "rgba(45, 156, 219, 0.45)";
+      else if (theme === "dragon") particleColor = "rgba(90, 103, 216, 0.48)";
+      else particleColor = "rgba(255, 95, 31, 0.55)";
+    }
+
+    (function initParticles() {
+      const canvas = document.getElementById("particleCanvas"), ctx = canvas.getContext("2d");
+      let particles = [];
+      function resize() { canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight; }
+      window.addEventListener("resize", resize);
+      resize();
+      for (let i = 0; i < 28; i++) {
+        particles.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, r: Math.random() * 4 + 1.8, vy: -(Math.random() * 0.8 + 0.35), vx: (Math.random() - 0.5) * 0.45, alpha: Math.random() * 0.7 + 0.2 });
+      }
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(pt => {
+          pt.y += pt.vy; pt.x += pt.vx;
+          if (pt.y < -10) { pt.y = canvas.height + 10; pt.x = Math.random() * canvas.width; }
+          ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+          ctx.fillStyle = particleColor; ctx.globalAlpha = pt.alpha; ctx.fill();
+        });
+        ctx.globalAlpha = 1; requestAnimationFrame(animate);
+      }
+      animate();
+    })();
+
+    // Initialize All Modules
+    loadPokemonByKey("0004");
+    renderTradeGrid();
+    renderTCGCards("all");
+    renderEvents("all");
+    startTaiwanClock();
+  </script>
+</body>
+</html>
